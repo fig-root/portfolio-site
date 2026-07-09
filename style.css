@@ -400,6 +400,75 @@ h1, h2, h3, h4 { line-height: 1.4; margin: 0; }
   margin-bottom: 40px;
 }
 
+/* Carousel */
+.carousel {
+  position: relative;
+  margin-bottom: 40px;
+  padding: 0 56px;
+}
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  background: #fff;
+}
+.carousel-slide img {
+  max-height: 460px;
+  width: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--green-dark);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-btn:hover { background: var(--green); color: #fff; }
+.carousel-btn.prev { left: 0; }
+.carousel-btn.next { right: 0; }
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+}
+.carousel-dots button.active { background: var(--green); }
+
+@media (max-width: 720px) {
+  .carousel { padding: 0 44px; }
+  .carousel-slide img { max-height: 340px; }
+  .carousel-btn { width: 34px; height: 34px; }
+}
+
 /* Contact */
 .contact-section { text-align: center; }
 .contact-lead { color: var(--gray); margin-bottom: 32px; }
