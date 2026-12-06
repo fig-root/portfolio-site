@@ -397,3 +397,10 @@ p, li, dd { text-wrap: pretty; }
 .tab-next::after { content: "›"; margin-left: 6px; }
 .tab-count { min-width: 3.5em; text-align: center; font-family: var(--font-en); font-size: var(--fs-small); color: var(--sub); }
 .tab-note { margin: 8px 0 0; font-size: .8125rem; color: var(--sub); }
+
+/* ---------- 作品詳細：メインのグリーンで見出しを立てる ---------- */
+.work .block-title { color: var(--accent); font-size: .9375rem; letter-spacing: .12em; }
+.work .block-title::before { content: ""; display: inline-block; vertical-align: middle; width: 16px; height: 2px; margin: -2px 10px 0 0; background: var(--accent); }
+.work .results li::before { background: var(--accent); height: 2px; }
+.work-cat a { color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+.work-cat a:hover { color: var(--ink); }
