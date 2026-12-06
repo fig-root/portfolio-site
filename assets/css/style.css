@@ -466,3 +466,13 @@ p, li, dd { text-wrap: pretty; }
 .notfound-code { font-family: var(--font-en); font-size: var(--fs-title); font-weight: 500; line-height: 1.2; color: var(--accent); }
 .notfound-title { margin-top: 12px; font-size: var(--fs-lead); font-weight: 700; letter-spacing: 0.08em; }
 .notfound-text { margin: 16px 0 32px; color: var(--sub); }
+
+/* ---------- AI査定LP：3つの作り分けを並べて比べる ---------- */
+.tabs--lp .tab-list { justify-content: center; }
+.compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.compare-col { background: var(--plate); border-radius: 6px; padding: 24px; }
+.compare-col h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 12px; }
+.compare-col dl > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.compare-col dt { font-size: var(--fs-small); color: var(--sub); margin-bottom: 4px; }
+.compare-col dd { font-size: var(--fs-body); line-height: 1.7; }
+@media (max-width: 960px) { .compare { grid-template-columns: 1fr; } }

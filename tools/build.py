@@ -276,6 +276,13 @@ def build_work(i: int, w: dict) -> str:
         label = w["url"].split("//", 1)[-1].rstrip("/")
         meta += f'<div><dt>URL</dt><dd><a href="{esc(w["url"])}" target="_blank" rel="noopener">{esc(label)}</a></dd></div>'
     sections = "".join(f'<section class="block"><h2 class="block-title">{esc(h)}</h2><p>{esc(t)}</p></section>' for h, t in w["sections"])
+    if w.get("compare"):
+        c = w["compare"]
+        cols = ""
+        for label, vals in c["cols"]:
+            rows = "".join(f"<div><dt>{esc(r)}</dt><dd>{esc(v)}</dd></div>" for r, v in zip(c["rows"], vals))
+            cols += f'<article class="compare-col"><h3>{esc(label)}</h3><dl>{rows}</dl></article>'
+        sections += f'<section class="block block--media"><h2 class="block-title">{esc(c["title"])}</h2><div class="compare">{cols}</div></section>'
     results = "".join(f"<li>{esc(r)}</li>" for r in w["results"])
     parts = [f"""<section class="block"><h2 class="block-title">成果</h2><ul class="results">{results}</ul></section>"""] if w["results"] else []
     if w.get("reflection"):
@@ -296,10 +303,13 @@ def build_work(i: int, w: dict) -> str:
             tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{nav}<div class="tab-stage">{panels}</div><p class="tab-note">左右にスワイプ、または「前へ／次へ」で切り替えられます。画像を押すと拡大できます</p></div>'
         media = tabs + (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
-    for key in ("gallery_grid", "gallery2_grid"):
+    for key in ("gallery_grid", "gallery2_grid", "gallery3_grid"):
         if w.get(key):
             t = w[key.replace("_grid", "_title")]
-            parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(t)}</h2>{grid(w[key], base)}</section>')
+            g = grid(w[key], base)
+            if key == "gallery3_grid":
+                g = g.replace('<ul class="grid', '<ul class="grid grid--other', 1)
+            parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(t)}</h2>{g}</section>')
 
     prev_w, next_w = WORKS[i - 1] if i > 0 else None, WORKS[i + 1] if i + 1 < len(WORKS) else None
     pager = '<nav class="pager" aria-label="作品の移動">'
@@ -308,7 +318,17 @@ def build_work(i: int, w: dict) -> str:
     pager += f'<a class="pager-next" href="{next_w["slug"]}.html"><small>次の作品</small>{esc(next_w["title"])}</a>' if next_w else "<span></span>"
     pager += "</nav>"
 
-    if w.get("lp"):
+    if w.get("lps"):
+        btns, panels = "", ""
+        for k, (n, label) in enumerate(w["lps"]):
+            lp_path, iw, ih = image(n)
+            if k == 0:
+                path = lp_path
+            attrs = 'loading="eager" fetchpriority="high" class="is-eager"' if k == 0 else 'loading="lazy"'
+            btns += f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}">{esc(label)}</button>'
+            panels += f'<div class="tab-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if k == 0 else " hidden"}><div class="lp-frame" tabindex="0" aria-label="{esc(label)}のLP全体（スクロールできます）"><img src="{base}{lp_path}" alt="AI査定LP {esc(label)} の全体" width="{iw}" height="{ih}" {attrs}></div></div>'
+        hero = f'<figure class="plate plate--hero plate--lp"><div class="tabs tabs--lp"><div class="tab-list" role="tablist" aria-label="LPの切り替え">{btns}</div><div class="tab-stage">{panels}</div></div><figcaption>上のボタンで3つのLPを切り替え、枠の中をスクロールすると全体を見られます</figcaption></figure>'
+    elif w.get("lp"):
         path, iw, ih = image(w["lp"])
         hero = f'''<figure class="plate plate--hero plate--lp"><div class="lp-frame" tabindex="0" aria-label="LP全体（スクロールできます）"><img src="{base}{path}" alt="{esc(w['title'])} の全体" width="{iw}" height="{ih}" loading="eager" fetchpriority="high" class="is-eager"></div><figcaption>枠の中をスクロールすると、LP全体を見られます</figcaption></figure>'''
     else:

@@ -1,0 +1,7 @@
+# 3件に分かれていたAI査定LPのページを1ページにまとめたため、古いURLを転送する
+/works/lp-senior.html   /works/ai-satei-lp.html  301
+/works/lp-divorce.html  /works/ai-satei-lp.html  301
+/works/lp-light.html    /works/ai-satei-lp.html  301
+/works/lp-senior        /works/ai-satei-lp       301
+/works/lp-divorce       /works/ai-satei-lp       301
+/works/lp-light         /works/ai-satei-lp       301
