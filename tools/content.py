@@ -20,19 +20,19 @@ SITE = {
 }
 
 CATEGORIES = [
-    {"id": "web", "label": "Web・UI/UX", "en": "Web / UI"},
-    {"id": "lp", "label": "LP", "en": "Landing page"},
-    {"id": "banner", "label": "バナー・広告", "en": "Banner"},
-    {"id": "graphic", "label": "グラフィック", "en": "Graphic"},
+    {"id": "uiux", "label": "UI/UX"},
+    {"id": "web", "label": "Web・LP"},
+    {"id": "ad", "label": "広告・SNS"},
+    {"id": "graphic", "label": "グラフィック"},
 ]
 
 # images: (path, alt, kind)  kind: "wide" | "tall" | "square"
 WORKS = [
     {
         "slug": "property-site",
-        "category": "web",
+        "category": "uiux",
         "title": "物件掲載サイト",
-        "tags": "Web | UI/UX・ディレクション",
+        "tags": "UI/UX | デザイン・ディレクション",
         "summary": "仲介業者向けの物件検索サイト。登録フローの簡略化、UI/UX改善、デザインシステムの構築を担当。",
         "meta": [("対象", "仲介業者（toB）"), ("担当", "UI/UXデザイン、デザインシステム、ディレクション"), ("期間", "約6ヶ月（2024.12 - 2025.5）"), ("ツール", "Figma")],
         "url": "https://homenet-estate.com/",
@@ -52,9 +52,9 @@ WORKS = [
     },
     {
         "slug": "broker-tool",
-        "category": "web",
+        "category": "uiux",
         "title": "不動産仲介支援ツール",
-        "tags": "Web | UI/UX・ディレクション",
+        "tags": "UI/UX | デザイン・ディレクション",
         "summary": "仲介業者向けの支援ツール。利用者増に伴うUI/UX改善と、会員導線の再構築を担当。",
         "meta": [("対象", "仲介業者（toB）"), ("担当", "UI/UXデザイン、ディレクション"), ("期間", "約3ヶ月（2025.6 - 2025.8）"), ("ツール", "Figma")],
         "url": "https://pro.home-net.gr.jp/pro/top",
@@ -69,9 +69,9 @@ WORKS = [
     },
     {
         "slug": "property-management",
-        "category": "web",
+        "category": "uiux",
         "title": "物件管理システム",
-        "tags": "Web | UI/UX",
+        "tags": "UI/UX | デザイン",
         "summary": "自社保有物件の管理と案内業務を担う社内システム。現場の声をもとにUI/UXを改善。",
         "meta": [("対象", "社内スタッフ"), ("担当", "UI/UXデザイン"), ("期間", "随時進行中"), ("ツール", "Figma")],
         "cover": "web3_mockup",
@@ -85,7 +85,7 @@ WORKS = [
     },
     {
         "slug": "lp-senior",
-        "category": "lp",
+        "category": "web",
         "title": "AI査定LP 相続・シニア層向け",
         "tags": "LP | デザイン",
         "summary": "不動産の相続や老後の住み替えを考える人に向けて、AI査定への心理的なハードルを下げる設計。",
@@ -101,7 +101,7 @@ WORKS = [
     },
     {
         "slug": "lp-divorce",
-        "category": "lp",
+        "category": "web",
         "title": "AI査定LP 離婚検討層向け",
         "tags": "LP | デザイン",
         "summary": "デリケートな状況でも安心して相談できる雰囲気と、売却までの流れを重視。",
@@ -117,7 +117,7 @@ WORKS = [
     },
     {
         "slug": "lp-light",
-        "category": "lp",
+        "category": "web",
         "title": "AI査定LP ライト層向け",
         "tags": "LP | デザイン",
         "summary": "「まず価格だけ知りたい」人に向けて、気軽に試せる入口をつくったLP。",
@@ -133,9 +133,9 @@ WORKS = [
     },
     {
         "slug": "ad-banner",
-        "category": "banner",
+        "category": "ad",
         "title": "AI査定サービスの広告バナー",
-        "tags": "Banner | デザイン",
+        "tags": "Ad | デザイン",
         "summary": "マンション買取サービスの認知拡大と、無料AI査定への誘導を目的にした広告バナー。",
         "meta": [("担当", "デザイン"), ("期間", "2023.9 - 2025.5"), ("ツール", "Illustrator")],
         "cover": "banner/ad_urenai",
@@ -149,9 +149,9 @@ WORKS = [
     },
     {
         "slug": "event-banner",
-        "category": "banner",
+        "category": "ad",
         "title": "セミナー・イベント告知バナー",
-        "tags": "Banner | デザイン",
+        "tags": "Ad | デザイン",
         "summary": "社内外向けのセミナーや交流会の告知バナー。テーマと参加者層に合わせてトーンを変えて制作。",
         "meta": [("担当", "デザイン"), ("期間", "2024.4 - 2026.2"), ("ツール", "Illustrator")],
         "cover": "banner/seminar_aiflow2",
@@ -165,7 +165,7 @@ WORKS = [
     },
     {
         "slug": "boxing-kv",
-        "category": "banner",
+        "category": "ad",
         "title": "スポンサー選手の試合告知",
         "tags": "SNS | デザイン",
         "summary": "スポンサーをしているボクシング選手の世界タイトルマッチ告知。SNS用に正方形と横長の2サイズで制作。",
