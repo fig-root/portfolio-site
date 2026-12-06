@@ -137,7 +137,7 @@ def build_index() -> str:
         cards = "\n".join(work_card(w, base) for w in items)
         groups.append(f"""<section class="works-group" id="works-{c['id']}" aria-labelledby="h-{c['id']}">
   <h3 class="group-title" id="h-{c['id']}">{esc(c['label'])}<span>{len(items)}</span></h3>
-  <ul class="cards">
+  <ul class="cards{' cards--3' if len(items) == 3 else ''}">
 {cards}
   </ul>
 </section>""")
