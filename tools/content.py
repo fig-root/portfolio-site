@@ -308,7 +308,6 @@ WORKS = [
 # 詳細ページを持たない公開済みの制作物（物量を見せるため小さく並べる）。(画像名, 一言)
 # koさんがFigmaの「制作物」ページから書き出した画像を _src/img/other/ に置いて追加する。
 OTHER_WORKS: list[tuple[str, str]] = [
-    ("other/interview", "社員インタビュー"),
     ("other/nenga_kaitry", "年賀状 KAITRY"),
     ("other/sumurie", "物件チラシ「住むりえ」"),
     ("other/fax_okayama", "不動産業者向けFAXチラシ"),
