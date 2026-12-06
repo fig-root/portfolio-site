@@ -27,6 +27,38 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def _kind(ch: str) -> str:
+    o = ord(ch)
+    if 0x3041 <= o <= 0x309F:
+        return "hira"
+    if 0x30A0 <= o <= 0x30FF or ch == "ー":
+        return "kata"
+    if 0x4E00 <= o <= 0x9FFF or ch in "々〆":
+        return "kanji"
+    if ch in "（「『【〈(":
+        return "open"
+    if ch in "）」』】〉)、。・，．！？!?:：／":
+        return "close"
+    if ch.isspace():
+        return "space"
+    return "latin"
+
+
+def jp(text: str) -> str:
+    """見出し用。日本語の文節の切れ目らしい所に <wbr> を入れる（CSSの keep-all と組み合わせて、単語の途中で改行しない）。
+    文字の種類が変わる所で区切る。ただし漢字の後に続くひらがな（送りがな）や、閉じかっこ・句読点の前では区切らない。"""
+    out, prev = [], None
+    for ch in text:
+        k = _kind(ch)
+        if prev and k != prev and prev not in ("open", "space") and k not in ("close", "space") \
+                and k != "hira" and not (prev == "latin" and k == "latin") \
+                and not (prev == "latin" and out[-1].isdigit()):
+            out.append("<wbr>")
+        out.append(html.escape(ch, quote=True))
+        prev = k
+    return "".join(out)
+
+
 def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
     """元画像を WebP に変換して (相対パス, 幅, 高さ) を返す。crop は 高さ/幅 の比率で、上端から切り出す。"""
     key = f"{name}-cover" if crop else name
@@ -135,7 +167,7 @@ def work_card(w: dict, base: str, eager: bool = False) -> str:
     return f"""<li class="card">
   <a href="{base}works/{w['slug']}.html">
     {plate}
-    <span class="card-title">{esc(w['title'])}</span>
+    <span class="card-title">{jp(w['title'])}</span>
     <span class="card-meta">{esc(w.get('tags', ''))}</span>
   </a>
 </li>"""
@@ -186,7 +218,7 @@ def build_index() -> str:
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
     <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
-    <div class="intro-text"><p>{esc(SITE['lead'])}</p><p>{esc(SITE['top_intro'])}</p><p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
+    <div class="intro-text"><p>{jp(SITE['lead'])}</p><p>{esc(SITE['top_intro'])}</p><p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
   </div>
 </section>
 <section id="works" class="works">
@@ -219,7 +251,7 @@ def build_about() -> str:
     career = "".join(f'<li class="timeline-item"><span class="timeline-year">{esc(y)}</span><h3>{esc(org)}</h3><p>{esc(t)}</p></li>' for y, org, t in ABOUT["career"])
     career += '<li class="timeline-item timeline-item--now"><span class="timeline-year">Now</span><h3>デザイナー／ディレクター</h3><p>不動産の現場を知る立場から、Webとグラフィックの両方を担当</p></li>'
     principles = "".join(
-        f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{esc(h)}</h3><p>{esc(t)}</p><p class="principle-example"><span>実例</span>{esc(ex)}</p></li>'
+        f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{jp(h)}</h3><p>{esc(t)}</p><p class="principle-example"><span>実例</span>{esc(ex)}</p></li>'
         for i, (h, t, ex) in enumerate(ABOUT["principles"], 1))
     roles = "".join(f'<li class="role"><h3>{esc(h)}</h3><ul class="chips">{chips(xs)}</ul></li>' for h, xs in ABOUT["roles"])
     tools = "".join(f'<div class="toolset"><dt>{esc(h)}</dt><dd><ul class="chips chips--quiet">{chips(xs)}</ul></dd></div>' for h, xs in ABOUT["tools"])
@@ -262,14 +294,14 @@ def grid(items: list, base: str) -> str:
 def ba(x: dict, base: str) -> str:
     """改善事例 1件。before/after が揃っていれば左右に並べ、説明はテキストで添える。"""
     if not x.get("after"):
-        return f'<article class="ba ba--single"><h3 class="ba-title">{esc(x["title"])}</h3><button type="button" class="zoom" data-zoom>{img_tag(x["image"], x["title"], base)}</button></article>'
+        return f'<article class="ba ba--single"><h3 class="ba-title">{jp(x["title"])}</h3><button type="button" class="zoom" data-zoom>{img_tag(x["image"], x["title"], base)}</button></article>'
     sides = ""
     for key, label, mark in (("before", "Before", "✕"), ("after", "After", "✓")):
         if not x.get(key):
             continue
         notes = "".join(f'<li><span aria-hidden="true">{mark}</span>{esc(n)}</li>' for n in x.get(f"{key}_notes", []))
         sides += f'<figure class="ba-side ba-side--{key}"><p class="ba-label">{label}</p><button type="button" class="zoom" data-zoom>{img_tag(x[key], f"{x['title']}（{label}）", base)}</button><figcaption><ul class="ba-notes">{notes}</ul></figcaption></figure>'
-    return f'<article class="ba"><h3 class="ba-title">{esc(x["title"])}</h3><div class="ba-pair">{sides}</div></article>'
+    return f'<article class="ba"><h3 class="ba-title">{jp(x["title"])}</h3><div class="ba-pair">{sides}</div></article>'
 
 
 def build_work(i: int, w: dict) -> str:
@@ -344,7 +376,7 @@ def build_work(i: int, w: dict) -> str:
     {hero}
     <div class="work-info">
       <p class="work-cat"><a href="../index.html#works-{cat['id']}">{esc(cat['label'])}</a></p>
-      <h1 class="page-title">{esc(w['title'])}</h1>
+      <h1 class="page-title">{jp(w['title'])}</h1>
       <p class="work-summary">{esc(w['summary'])}</p>
       <dl class="work-meta">{meta}</dl>
     </div>

@@ -60,6 +60,8 @@ ul, ol { padding: 0; list-style: none; }
   backdrop-filter: blur(6px);
   box-shadow: 0 1px 2px rgba(36,51,43,.06), 0 4px 16px rgba(36,51,43,.06);
 }
+/* ヘッダーの上の隙間から本文が透けて見えないよう、上端だけ背景色でふさぐ */
+.site-header::before { content: ""; position: absolute; z-index: -1; left: -12px; right: -12px; top: -13px; height: 30px; background: var(--paper); pointer-events: none; }
 .wordmark { font-family: var(--font-en); font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; }
 .site-nav { display: flex; gap: clamp(18px, 3vw, 36px); font-family: var(--font-en); font-size: 0.9375rem; font-weight: 500; }
 .site-nav a { position: relative; padding: 8px 0; margin: -8px 0; text-decoration: none; color: var(--sub); letter-spacing: 0.06em; transition: color .2s; }
@@ -405,6 +407,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .pager-index { grid-row: auto; text-align: center; padding-top: 8px; }
   /* 項目表の下の空白と、二重の罫線をなくす */
   .work-head { padding-bottom: 8px; }
+  .works-group + .works-group { margin-top: 64px; }
   .work-body > .block:first-child { border-top: 0; }
   /* LPの枠は画面の6割ほどの高さにし、端まで来たらページがそのまま進むようにする */
   .lp-frame { width: min(100%, calc(62svh * 390 / 844)); overscroll-behavior: auto; }
@@ -420,13 +423,18 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* 見出しは文節で折り返し、行の長さをそろえて1文字だけの行を作らない */
+/* 見出しは文節で折り返し、単語の途中で改行しない。
+   HTML側で文節の切れ目に <wbr> を入れてあり、auto-phrase 非対応のブラウザ（iPhoneのSafariなど）は keep-all でそこだけで折り返す */
 h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
+  word-break: keep-all;
   word-break: auto-phrase;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
-/* 本文は最終行が1〜2文字だけにならないように整える */
-p, li, dd { text-wrap: pretty; }
+/* 本文は最終行が1〜2文字だけにならないように整える（PCのみ。スマホでは行が短く切れて右側が大きく空くため、幅いっぱいに組む） */
+@media (min-width: 721px) {
+  p, li, dd { text-wrap: pretty; }
+}
 
 /* ---------- Tabs（作品内の資料を1枚ずつ大きく見せる） ---------- */
 .tab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
