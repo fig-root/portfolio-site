@@ -225,6 +225,10 @@ def build_about() -> str:
 
 def grid(items: list, base: str) -> str:
     cls = "grid grid--2" if len(items) in (2, 4) else "grid grid--4" if len(items) == 8 else "grid"
+    # 全部が横長の画像なら、正方形のマスではなく横長のマスにして上下の余白を詰める
+    ratios = [image(n)[1] / image(n)[2] for n, _ in items]
+    if min(ratios) >= 1.3:
+        cls += " grid--wide"
     cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="grid-caption">{esc(a)}</p></li>' for n, a in items)
     return f'<ul class="{cls}">{cells}</ul>'
 
