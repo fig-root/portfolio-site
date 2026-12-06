@@ -116,7 +116,8 @@ WORKS = [
         ],
         "extra": {
             "title": "デザインシステム",
-            "images": [("uiux/web3_ds_overview", "デザインシステムの全体"), ("uiux/web3_ds_color", "カラー定義"), ("uiux/web3_ds_shadow", "シャドウ定義"), ("uiux/web3_ds_animation", "ローディングのアニメーション")],
+            "image": ("uiux/web3_ds_overview", "デザインシステムの全体"),
+            "images": [("uiux/web3_ds_color", "カラー定義"), ("uiux/web3_ds_typography", "タイポグラフィ定義"), ("uiux/web3_ds_shadow", "シャドウ定義"), ("uiux/web3_ds_animation", "ローディングのアニメーション")],
             "text": "カラー、タイポグラフィ、シャドウから、フォーム、ナビゲーション、通知、アニメーションまで、画面で使う部品を一覧できるデザインシステムとして整理しました。",
         },
     },

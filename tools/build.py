@@ -234,7 +234,7 @@ def build_work(i: int, w: dict) -> str:
         parts.append(f'<section class="block block--media"><h2 class="block-title">UI/UXの改善</h2><div class="ba-list">{"".join(ba(x, base) for x in w["improvements"])}</div></section>')
     if w.get("extra"):
         e = w["extra"]
-        media = grid(e["images"], base) if e.get("images") else f'<figure class="plate plate--detail">{img_tag(e["image"][0], e["image"][1], base)}</figure>'
+        media = (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
     for key in ("gallery_grid", "gallery2_grid"):
         if w.get(key):
