@@ -45,8 +45,11 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
             im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
             # チラシなど文字の多い印刷物は圧縮で文字がにじむので、ロスレスで保存する
-            if name.startswith(("flyer/", "graphic/nenga", "graphic/ptl_guide", "other/")):
+            if name.startswith(("flyer/", "graphic/ptl_guide", "other/")):
                 im.save(dst, "WEBP", lossless=True, quality=100, method=6)
+            elif name.startswith("graphic/nenga"):
+                # 年賀状は写真や手描きの質感が中心なので、高めの画質の非可逆圧縮で軽くする
+                im.save(dst, "WEBP", quality=90, method=6)
             else:
                 im.save(dst, "WEBP", quality=80, method=6)
         _dims[key] = (im.width, im.height)
