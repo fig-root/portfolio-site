@@ -27,27 +27,31 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def image(name: str) -> tuple[str, int, int]:
-    """元画像を WebP に変換して (相対パス, 幅, 高さ) を返す。"""
-    if name not in _dims:
+def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
+    """元画像を WebP に変換して (相対パス, 幅, 高さ) を返す。crop は 高さ/幅 の比率で、上端から切り出す。"""
+    key = f"{name}-cover" if crop else name
+    if key not in _dims:
         src = next((SRC / f"{name}{ext}" for ext in (".png", ".jpg", ".jpeg", ".webp") if (SRC / f"{name}{ext}").exists()), None)
         if src is None:
             raise SystemExit(f"画像が見つかりません: _src/img/{name}.*")
-        dst = OUT / f"{name}.webp"
+        dst = OUT / f"{key}.webp"
         dst.parent.mkdir(parents=True, exist_ok=True)
         im = Image.open(src)
         im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
-        if im.width > MAX_W:
-            im = im.resize((MAX_W, round(im.height * MAX_W / im.width)), Image.LANCZOS)
+        if crop:
+            im = im.crop((0, 0, im.width, min(im.height, round(im.width * crop))))
+        max_w = 800 if (name.startswith("lp/") and not crop) else MAX_W
+        if im.width > max_w:
+            im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
-            im.save(dst, "WEBP", quality=82, method=6)
-        _dims[name] = (im.width, im.height)
-    w, h = _dims[name]
-    return f"assets/img/{name}.webp", w, h
+            im.save(dst, "WEBP", quality=80, method=6)
+        _dims[key] = (im.width, im.height)
+    w, h = _dims[key]
+    return f"assets/img/{key}.webp", w, h
 
 
-def img_tag(name: str, alt: str, base: str, cls: str = "", eager: bool = False) -> str:
-    path, w, h = image(name)
+def img_tag(name: str, alt: str, base: str, cls: str = "", eager: bool = False, crop: float | None = None) -> str:
+    path, w, h = image(name, crop)
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ""
     return f'<img src="{base}{path}" alt="{esc(alt)}" width="{w}" height="{h}" {loading} decoding="async"{c}>'
@@ -101,35 +105,22 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 
 
 def work_card(w: dict, base: str) -> str:
-    kind = w.get("cover_kind", "wide")
-    period = next((v for k, v in w["meta"] if k == "期間"), "")
-    return f"""<li class="card card--{kind}">
+    return f"""<li class="card">
   <a href="{base}works/{w['slug']}.html">
-    <span class="plate">{img_tag(w['cover'], '', base)}</span>
+    <span class="plate">{img_tag(w['cover'], '', base, crop=w.get('cover_crop'))}</span>
     <span class="card-title">{esc(w['title'])}</span>
-    <span class="card-meta">{esc(period)}</span>
+    <span class="card-meta">{esc(w.get('tags', ''))}</span>
   </a>
 </li>"""
 
 
 def contact_block() -> str:
-    fid = SITE["formspree_id"]
-    action = f"https://formspree.io/f/{fid}" if fid else ""
-    notice = "" if fid else '<p class="form-note">送信フォームは準備中です。</p>'
+    mail = SITE["email"]
     return f"""<section id="contact" class="contact">
-  <h2 class="section-title">Contact</h2>
+  <h2 class="section-title">Contact<span>お問い合わせ</span></h2>
   <div class="contact-body">
-    <p class="contact-lead">お仕事のご相談やカジュアル面談のご依頼は、こちらのフォームからご連絡ください。内容を確認のうえ、3営業日以内にお返事します。</p>
-    <form class="form" action="{action}" method="POST" data-form{'' if fid else ' data-disabled'}>
-      <label class="field"><span>お名前</span><input type="text" name="name" autocomplete="name" required></label>
-      <label class="field"><span>メールアドレス</span><input type="email" name="email" autocomplete="email" required></label>
-      <label class="field"><span>会社名・所属 <small>任意</small></span><input type="text" name="company" autocomplete="organization"></label>
-      <label class="field"><span>ご用件</span><textarea name="message" rows="6" required></textarea></label>
-      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="button">送信する</button>
-      <p class="form-status" role="status" aria-live="polite"></p>
-      {notice}
-    </form>
+    <p class="contact-lead">お仕事のご相談やカジュアル面談のご依頼は、メールでご連絡ください。</p>
+    <p class="contact-mail"><a href="mailto:{esc(mail)}">{esc(mail)}</a></p>
   </div>
 </section>"""
 
@@ -150,13 +141,14 @@ def build_index() -> str:
   </ul>
 </section>""")
     body = f"""<section class="intro">
-  <h1 class="intro-name">{esc(SITE['name_ja'])}</h1>
-  <p class="intro-lead">{esc(SITE['lead'])}</p>
-  <div class="intro-text">{intro}<p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
-  <figure class="intro-photo">{img_tag('profile', SITE['name_ja'], base, eager=True)}</figure>
+  <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
+  <div class="intro-body">
+    <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
+    <div class="intro-text"><p>{esc(SITE['lead'])}</p>{intro}<p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
+  </div>
 </section>
 <section id="works" class="works">
-  <h2 class="section-title">Works</h2>
+  <h2 class="section-title">Works<span>制作物</span></h2>
   <div class="works-body">
 {''.join(groups)}
   </div>
@@ -173,10 +165,11 @@ def build_about() -> str:
     tools = "".join(f"<div><dt>{esc(h)}</dt><dd>{esc(t)}</dd></div>" for h, t in ABOUT["tools"])
     lic = "".join(f"<div><dt>{esc(y)}</dt><dd>{esc(t)}</dd></div>" for y, t in ABOUT["licenses"])
     intro = "".join(f"<p>{esc(p)}</p>" for p in SITE["intro"])
+    photo = f'<figure class="about-photo">{img_tag(SITE["photo"], SITE["name_ja"], base, eager=True)}</figure>' if SITE.get("photo") else ""
     body = f"""<article class="about">
   <header class="about-head">
-    <h1 class="page-title">About</h1>
-    <figure class="about-photo">{img_tag('profile', SITE['name_ja'], base, eager=True)}</figure>
+    <h1 class="page-title">About<span>わたしについて</span></h1>
+    {photo}
     <div class="about-intro">
       <p class="about-name">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
       {intro}
@@ -224,7 +217,11 @@ def build_work(i: int, w: dict) -> str:
     pager += f'<a class="pager-next" href="{next_w["slug"]}.html"><small>次の作品</small>{esc(next_w["title"])}</a>' if next_w else "<span></span>"
     pager += "</nav>"
 
-    kind = w.get("cover_kind", "wide")
+    if w.get("lp"):
+        path, iw, ih = image(w["lp"])
+        hero = f'''<figure class="plate plate--hero plate--lp"><div class="lp-frame" tabindex="0" aria-label="LP全体（スクロールできます）"><img src="{base}{path}" alt="{esc(w['title'])} の全体" width="{iw}" height="{ih}" fetchpriority="high" decoding="async"></div><figcaption>枠の中をスクロールすると、LP全体を見られます</figcaption></figure>'''
+    else:
+        hero = f'<figure class="plate plate--hero">{img_tag(w["cover"], w["title"], base, eager=True)}</figure>'
     body = f"""<article class="work">
   <header class="work-head">
     <p class="work-cat"><a href="../index.html#works-{cat['id']}">{esc(cat['label'])}</a></p>
@@ -232,7 +229,7 @@ def build_work(i: int, w: dict) -> str:
     <p class="work-summary">{esc(w['summary'])}</p>
     <dl class="work-meta">{meta}</dl>
   </header>
-  <figure class="plate plate--hero plate--{kind}">{img_tag(w['cover'], w['title'], base, eager=True)}</figure>
+  {hero}
   <div class="work-body">
     {sections}
     {''.join(parts)}
