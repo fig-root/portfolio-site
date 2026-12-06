@@ -106,9 +106,14 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 
 
 def work_card(w: dict, base: str) -> str:
+    # thumb があればTOP画面を台紙いっぱいに見せ、なければ cover を台紙に載せる
+    if w.get("thumb"):
+        plate = f'<span class="plate plate--fill">{img_tag(w["thumb"], "", base)}</span>'
+    else:
+        plate = f'<span class="plate">{img_tag(w["cover"], "", base, crop=w.get("cover_crop"))}</span>'
     return f"""<li class="card">
   <a href="{base}works/{w['slug']}.html">
-    <span class="plate">{img_tag(w['cover'], '', base, crop=w.get('cover_crop'))}</span>
+    {plate}
     <span class="card-title">{esc(w['title'])}</span>
     <span class="card-meta">{esc(w.get('tags', ''))}</span>
   </a>
