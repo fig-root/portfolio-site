@@ -286,7 +286,7 @@ WORKS = [
         "results": ["応援する側の一体感をつくるグッズ", "企業名と選手の両方が印象に残るデザイン"],
         "reflection": "会社として応援する気持ちと選手の存在感を、どう両立させるかを考えた制作でした。",
         "gallery_title": "制作物",
-        "gallery_grid": [("graphic/tshirt_higa", "比嘉選手 応援Tシャツ（2025）"), ("graphic/tshirt_higa_2024", "比嘉選手 世界戦の応援Tシャツ（2024）"), ("graphic/welcome_higa", "比嘉選手 ウェルカムボード"), ("graphic/tshirt_owan", "大湾選手 応援Tシャツ")],
+        "gallery_grid": [("graphic/tshirt_higa", "比嘉選手 応援Tシャツ（2025）"), ("graphic/tshirt_higa_2024", "比嘉選手 世界戦の応援Tシャツ（2024）"), ("graphic/welcome_higa", "比嘉選手 ウェルカムボード"), ("graphic/tshirt_owan", "大湾選手 応援Tシャツ"), ("graphic/welcome_owan", "大湾選手 ウェルカムボード（2025）")],
     },
     {
         "slug": "flyers",
