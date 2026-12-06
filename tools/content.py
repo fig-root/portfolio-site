@@ -15,6 +15,8 @@ SITE = {
     "year": 2026,
     # お問い合わせ用のメールアドレス（旧サイトのフォーム送信先と同じもの）
     "email": "koike.designworks.jp@gmail.com",
+    # Formspree のフォームID（https://formspree.io/f/xxxxxxx の xxxxxxx 部分）。空のあいだはフォーム送信できない
+    "formspree_id": "",
     "noindex": True,
     # プロフィール写真（_src/img/ 内の名前）。加工前の写真が届いたら設定する
     "photo": "profile",

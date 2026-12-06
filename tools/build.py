@@ -140,11 +140,23 @@ def work_card(w: dict, base: str, eager: bool = False) -> str:
 
 def contact_block() -> str:
     mail = SITE["email"]
+    fid = SITE.get("formspree_id", "")
+    action = f"https://formspree.io/f/{esc(fid)}" if fid else ""
     return f"""<section id="contact" class="contact">
   <h2 class="section-title">Contact<span>お問い合わせ</span></h2>
   <div class="contact-body">
-    <p class="contact-lead">お仕事のご相談は、メールでご連絡ください。</p>
-    <p class="contact-mail"><a href="mailto:{esc(mail)}">{esc(mail)}</a></p>
+    <p class="contact-lead">お仕事のご相談は、下のフォームからご連絡ください。</p>
+    <form class="contact-form" action="{action}" method="POST" novalidate>
+      <div class="field"><label for="cf-name">お名前<span class="req">必須</span></label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="cf-company">会社名<span class="opt">任意</span></label><input id="cf-company" name="company" type="text" autocomplete="organization"></div>
+      <div class="field"><label for="cf-email">メールアドレス<span class="req">必須</span></label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="cf-message">ご相談内容<span class="req">必須</span></label><textarea id="cf-message" name="message" rows="6" required></textarea></div>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="ポートフォリオサイトからのお問い合わせ">
+      <button type="submit" class="form-submit">送信する</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="contact-alt">メールでも受け付けています：<a href="mailto:{esc(mail)}">{esc(mail)}</a></p>
   </div>
 </section>"""
 

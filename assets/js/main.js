@@ -79,3 +79,31 @@ document.querySelectorAll('.tabs').forEach((box) => {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select(cur + (dx < 0 ? 1 : -1));
   });
 });
+
+// お問い合わせフォーム：Formspree へ送信し、結果をその場に表示する
+document.querySelectorAll('.contact-form').forEach((form) => {
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('.form-submit');
+  const say = (msg, kind) => { status.textContent = msg; status.className = 'form-status' + (kind ? ' is-' + kind : ''); };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fields = [...form.querySelectorAll('[required]')];
+    let firstBad = null;
+    fields.forEach((f) => {
+      const bad = !f.value.trim() || (f.type === 'email' && !f.checkValidity());
+      f.setAttribute('aria-invalid', bad);
+      if (bad && !firstBad) firstBad = f;
+    });
+    if (firstBad) { say('未入力または形式が正しくない項目があります。', 'error'); firstBad.focus(); return; }
+    if (!form.action || !form.getAttribute('action')) { say('現在フォームは準備中です。お手数ですが、下のメールアドレスへご連絡ください。', 'error'); return; }
+    button.disabled = true; say('送信しています…');
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      say('送信しました。内容を確認のうえ、ご連絡いたします。', 'ok');
+    } catch {
+      say('送信できませんでした。時間をおいて再度お試しいただくか、下のメールアドレスへご連絡ください。', 'error');
+    } finally { button.disabled = false; }
+  });
+});
