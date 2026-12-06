@@ -154,8 +154,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .card .plate img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(31,35,38,.14)); transition: transform .5s cubic-bezier(.2,.6,.2,1); }
 .card a:hover .plate img { transform: scale(1.03); }
 /* TOP画面を台紙いっぱいに、上端から見せる */
-/* 画面キャプチャのサムネは、紙から少し浮かせる */
-.card .plate--fill { box-shadow: 0 1px 2px rgba(60,52,38,.08), 0 8px 24px -6px rgba(60,52,38,.16); border-radius: 6px; }
+/* 作品サムネは、紙から少し浮かせる */
+.card .plate { box-shadow: 0 1px 2px rgba(60,52,38,.08), 0 8px 24px -6px rgba(60,52,38,.16); border-radius: 6px; }
 .card .plate--fill img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; filter: none; }
 .card-title { display: block; margin-top: 14px; font-weight: 700; letter-spacing: 0.06em; }
 .card-meta { display: block; font-family: var(--font-en); font-size: var(--fs-small); color: var(--sub); }
