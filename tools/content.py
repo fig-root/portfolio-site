@@ -304,7 +304,7 @@ WORKS = [
         "results": ["法令遵守と読みやすさを両立したチラシ", "企業ブランドと新生活への期待感を視覚化"],
         "reflection": "法令で必要な情報を載せながら広告らしさを抑える、という紙ならではのバランス感覚が、今のWebの仕事にも生きています。",
         "gallery_title": "年賀状",
-        "gallery_grid": [("graphic/nenga_2026", "年賀状 2026"), ("graphic/nenga_2025", "年賀状 2025")],
+        "gallery_grid": [("graphic/nenga_2026", "年賀状 2026（グループ会社）"), ("graphic/nenga_2026_kaitry", "年賀状 2026（自社サービス）"), ("graphic/nenga_2025", "年賀状 2025（本社）")],
         "gallery2_title": "ポスティングチラシ",
         "gallery2_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_1", "販売チラシ オープンハウス"), ("flyer/openhouse_2", "販売チラシ オープンハウス"), ("flyer/viewing", "販売チラシ 内覧"), ("flyer/reformed", "販売チラシ リフォーム済物件")],
     },
@@ -313,7 +313,6 @@ WORKS = [
 # 詳細ページを持たない公開済みの制作物（物量を見せるため小さく並べる）。(画像名, 一言)
 # koさんがFigmaの「制作物」ページから書き出した画像を _src/img/other/ に置いて追加する。
 OTHER_WORKS: list[tuple[str, str]] = [
-    ("other/nenga_kaitry", "年賀状 KAITRY"),
     ("other/sumurie", "物件チラシ「住むりえ」"),
     ("other/fax_okayama", "不動産業者向けFAXチラシ"),
     ("other/rent_flyer", "賃貸チラシ"),
