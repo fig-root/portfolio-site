@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------
    Tokens
-   紙のような白地に墨色の文字。アクセントは常磐色を1色だけ、
-   リンクとフォーカスにのみ使う。作品は灰色の台紙（plate）に載せて見せる。
+   紙のような白地に緑みの墨色の文字。アクセントは常磐色を1色だけ、
+   ホバーの下線・現在地・フォーカスにのみ使う。作品は灰色の台紙（plate）に載せて見せる。
 ------------------------------------------------------------ */
 :root {
-  --paper: #f6f6f3;
-  --plate: #e9e9e4;
-  --ink: #1f2326;
-  --sub: #6b7073;
-  --line: #d9d9d3;
+  --paper: #faf9f6;
+  --plate: #eeece6;
+  --ink: #333d29;
+  --sub: #77756f;
+  --line: #dedad2;
   --accent: #2e5e4e;
 
   --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -34,7 +34,7 @@ body {
   font-family: var(--font-ja);
   font-size: var(--fs-body);
   line-height: 1.9;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   font-feature-settings: "palt" 0;
   -webkit-font-smoothing: antialiased;
 }
@@ -59,8 +59,11 @@ ul, ol { padding: 0; list-style: none; }
 }
 .wordmark { font-family: var(--font-en); font-size: 1rem; font-weight: 500; letter-spacing: 0.02em; text-decoration: none; }
 .site-nav { display: flex; gap: clamp(18px, 3vw, 36px); font-family: var(--font-en); font-size: 0.9375rem; }
-.site-nav a { text-decoration: none; color: var(--sub); transition: color .2s; }
-.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+.site-nav a { position: relative; text-decoration: none; color: var(--sub); letter-spacing: 0.06em; transition: color .2s; }
+.site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.6,.2,1); }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a:hover::after, .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav a[aria-current="page"] { color: var(--ink); }
 
 .site-footer {
   max-width: var(--max); margin: 0 auto;
@@ -107,7 +110,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 /* ---------- Top: works ---------- */
 .works, .contact {
   display: grid; grid-template-columns: var(--side) 1fr; column-gap: var(--gutter);
-  padding: 72px 0 120px; border-top: 1px solid var(--line);
+  padding: 80px 0 clamp(120px, 14vw, 180px); border-top: 1px solid var(--line);
 }
 .works-group + .works-group { margin-top: 88px; }
 .group-title {
@@ -119,6 +122,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
 .card a { display: block; text-decoration: none; }
+/* 奇数件のカテゴリは1件目を横幅いっぱいにして、並びに1か所だけ変化をつける */
+.card:first-child:nth-last-child(2n+1) { grid-column: 1 / -1; }
+.card:first-child:nth-last-child(2n+1) .plate { aspect-ratio: 21 / 9; }
 .plate { display: grid; place-items: center; background: var(--plate); overflow: hidden; }
 .card .plate { position: relative; aspect-ratio: 3 / 2; }
 .card .plate img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(31,35,38,.14)); transition: transform .5s cubic-bezier(.2,.6,.2,1); }
@@ -164,22 +170,23 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .principles h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.08em; }
 .principles p { color: var(--sub); }
 
-/* Work detail */
+/* Work detail: 左に作品、右に概要の表 */
 .work-head {
-  display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gutter);
-  padding: clamp(48px, 8vw, 104px) 0 56px;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 72px); align-items: start;
+  padding: clamp(40px, 6vw, 80px) 0 80px;
 }
-.work-head > * { grid-column: 2; }
-.work-cat { grid-column: 1; grid-row: 1; font-size: var(--fs-small); padding-top: 0.5em; }
+.work-info { position: sticky; top: 96px; }
+.work-cat { font-size: var(--fs-small); margin-bottom: 12px; }
 .work-cat a { color: var(--sub); text-decoration: none; }
 .work-cat a:hover { color: var(--ink); }
-.work-summary { margin-top: 16px; max-width: 36em; color: var(--sub); }
-.work-meta { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px 32px; font-size: var(--fs-small); }
+.work-summary { margin-top: 16px; color: var(--sub); }
+.work-meta { margin-top: 36px; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+.work-meta > div { display: grid; grid-template-columns: 5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .work-meta dt { color: var(--sub); }
 .work-meta a { text-underline-offset: 4px; text-decoration-color: var(--line); }
 .work-meta a:hover { text-decoration-color: var(--accent); }
 
-.plate--hero { padding: clamp(28px, 7vw, 96px); margin-bottom: 64px; }
+.plate--hero { padding: clamp(24px, 5vw, 72px); }
 .plate--hero img { max-height: 78vh; width: auto; }
 .plate--hero > img { filter: drop-shadow(0 1px 3px rgba(31,35,38,.12)); }
 .plate--lp { display: block; }
@@ -226,10 +233,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .intro { padding-top: 40px; }
   .intro-body { grid-template-columns: 1fr; row-gap: 28px; }
   .works, .contact, .block, .work-head, .about-head { grid-template-columns: 1fr; }
+  .work-info { position: static; margin-top: 32px; }
+  .card:first-child:nth-last-child(2n+1) .plate { aspect-ratio: 3 / 2; }
   .section-title { margin-bottom: 40px; }
   .block-title { grid-row: auto; margin-bottom: 16px; }
-  .block > :not(.block-title), .work-head > * { grid-column: 1; }
-  .work-cat { grid-row: auto; margin-bottom: 12px; }
+  .block > :not(.block-title) { grid-column: 1; }
   .about-photo { grid-column: 1; grid-row: auto; width: 160px; margin: 32px 0; }
   .about-head .page-title { margin-bottom: 8px; }
   .cards { grid-template-columns: 1fr; gap: 40px; }
@@ -239,6 +247,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .pager-index { grid-column: 1 / -1; grid-row: 2; text-align: center; }
 }
 
+/* 作品画像はゆっくり一度だけ現れる（JSが有効なときだけ） */
+.js .plate img, .js .stack img { opacity: 0; filter: blur(8px); transition: opacity 1s ease-out, filter 1s ease-out, transform .5s cubic-bezier(.2,.6,.2,1); }
+.js .plate img.is-shown, .js .stack img.is-shown { opacity: 1; filter: none; }
+.js .card .plate img.is-shown { filter: drop-shadow(0 1px 2px rgba(31,35,38,.14)); }
+
 @media (prefers-reduced-motion: reduce) {
+  .js .plate img, .js .stack img { opacity: 1; filter: none; }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }

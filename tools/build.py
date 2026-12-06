@@ -70,6 +70,7 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">{robots}
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -224,12 +225,14 @@ def build_work(i: int, w: dict) -> str:
         hero = f'<figure class="plate plate--hero">{img_tag(w["cover"], w["title"], base, eager=True)}</figure>'
     body = f"""<article class="work">
   <header class="work-head">
-    <p class="work-cat"><a href="../index.html#works-{cat['id']}">{esc(cat['label'])}</a></p>
-    <h1 class="page-title">{esc(w['title'])}</h1>
-    <p class="work-summary">{esc(w['summary'])}</p>
-    <dl class="work-meta">{meta}</dl>
+    {hero}
+    <div class="work-info">
+      <p class="work-cat"><a href="../index.html#works-{cat['id']}">{esc(cat['label'])}</a></p>
+      <h1 class="page-title">{esc(w['title'])}</h1>
+      <p class="work-summary">{esc(w['summary'])}</p>
+      <dl class="work-meta">{meta}</dl>
+    </div>
   </header>
-  {hero}
   <div class="work-body">
     {sections}
     {''.join(parts)}
