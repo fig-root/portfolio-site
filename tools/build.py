@@ -99,8 +99,8 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 <header class="site-header">
   <a class="wordmark" href="{base}index.html">{SITE['name_en']}</a>
   <nav class="site-nav" aria-label="メインメニュー">
-    {nav('index.html#works', 'Works', 'works')}
     {nav('about.html', 'About', 'about')}
+    {nav('index.html#works', 'Works', 'works')}
     {nav('index.html#contact', 'Contact', 'contact')}
   </nav>
 </header>
