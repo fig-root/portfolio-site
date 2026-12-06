@@ -17,7 +17,7 @@ SITE = {
     "email": "natu05.pho18@gmail.com",
     "noindex": True,
     # プロフィール写真（_src/img/ 内の名前）。加工前の写真が届いたら設定する
-    "photo": None,
+    "photo": "profile",
 }
 
 CATEGORIES = [
