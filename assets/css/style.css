@@ -270,7 +270,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .stack { display: grid; gap: 40px; }
 .stack figure { background: var(--plate); padding: clamp(16px, 3vw, 40px); }
 .stack img { margin: 0 auto; }
-.stack figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--sub); text-align: center; }
+.stack figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--sub); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .grid li { background: none; }
@@ -384,4 +384,16 @@ p, li, dd { text-wrap: pretty; }
 .tab-panel .zoom { aspect-ratio: auto; padding: 0; }
 .tab-panel .zoom img { position: static; display: block; width: 100%; height: auto; filter: none; }
 .tab-panel .zoom:hover img { transform: none; }
+.tab-stage { touch-action: pan-y; }
+.tab-step { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: -4px 0 12px; }
+.tab-step button {
+  font: inherit; font-size: var(--fs-small); letter-spacing: .06em; color: var(--ink);
+  padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.tab-step button:hover { border-color: var(--accent); color: var(--accent); }
+.tab-step button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab-prev::before { content: "‹"; margin-right: 6px; }
+.tab-next::after { content: "›"; margin-left: 6px; }
+.tab-count { min-width: 3.5em; text-align: center; font-family: var(--font-en); font-size: var(--fs-small); color: var(--sub); }
 .tab-note { margin: 8px 0 0; font-size: .8125rem; color: var(--sub); }

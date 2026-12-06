@@ -95,9 +95,9 @@ WORKS = [
     {
         "slug": "property-management",
         "category": "uiux",
-        "title": "物件管理システム",
+        "title": "社内物件管理システム（事務用）",
         "tags": "UI/UX | デザイン",
-        "summary": "自社保有物件の管理と案内業務を担う社内システム。現場の声をもとにUI/UXを改善。",
+        "summary": "自社保有物件の管理と案内業務を担う、事務用の社内システム。各ポータルサイトへの物件掲載ともつながっています。現場の声をもとにUI/UXを改善。",
         "meta": [("対象", "社内スタッフ"), ("担当", "UI/UXデザイン"), ("期間", "随時進行中"), ("ツール", "Figma")],
         "cover": "uiux/web3_cover",
         "thumb": "uiux/web3_top",
@@ -125,9 +125,9 @@ WORKS = [
     {
         "slug": "asset-hub-design-system",
         "category": "uiux",
-        "title": "AssetHUB デザインシステム",
+        "title": "社内物件管理システム（営業用）デザインシステム",
         "tags": "UI/UX | デザインシステム",
-        "summary": "物件管理システム「Asset HUB」のデザインシステム。カラーやタイポグラフィから、フォーム・ナビゲーション・アニメーションまでの部品を定義。",
+        "summary": "営業スタッフが使う社内物件管理システムのデザインシステム。カラーやタイポグラフィから、フォーム・ナビゲーション・アニメーションまでの部品を定義。",
         "meta": [("担当", "デザインシステムの設計・構築"), ("ツール", "Figma")],
         "cover": "uiux/web3_ds_overview",
         "thumb": "uiux/ds_top",

@@ -265,7 +265,9 @@ def build_work(i: int, w: dict) -> str:
         if e.get("tabs"):
             btns = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}">{esc(a)}</button>' for k, (n, a) in enumerate(e["tabs"]))
             panels = "".join(f'<div class="tab-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if k == 0 else " hidden"}><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></div>' for k, (n, a) in enumerate(e["tabs"]))
-            tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{panels}<p class="tab-note">画像を押すと拡大できます</p></div>'
+            n_tabs = len(e["tabs"])
+            nav = f'<div class="tab-step"><button type="button" class="tab-prev" aria-label="前の画像">前へ</button><span class="tab-count" aria-live="polite">1 / {n_tabs}</span><button type="button" class="tab-next" aria-label="次の画像">次へ</button></div>'
+            tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{nav}<div class="tab-stage">{panels}</div><p class="tab-note">左右にスワイプ、または「前へ／次へ」で切り替えられます。画像を押すと拡大できます</p></div>'
         media = tabs + (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
     for key in ("gallery_grid", "gallery2_grid"):
