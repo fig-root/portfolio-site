@@ -44,24 +44,38 @@ if (lightbox) {
   update();
 })();
 
-// タブ切り替え（作品内の資料）
+// タブ切り替え（作品内の資料）：タブ・前後ボタン・スワイプ・矢印キー
 document.querySelectorAll('.tabs').forEach((box) => {
   const tabs = [...box.querySelectorAll('[role="tab"]')];
-  const select = (t) => {
-    tabs.forEach((x) => {
-      const on = x === t;
+  const count = box.querySelector('.tab-count');
+  let cur = 0;
+  const select = (k, focus) => {
+    cur = (k + tabs.length) % tabs.length;
+    tabs.forEach((x, i) => {
+      const on = i === cur;
       x.setAttribute('aria-selected', on);
       x.tabIndex = on ? 0 : -1;
       box.querySelector('#' + x.getAttribute('aria-controls')).hidden = !on;
     });
+    if (count) count.textContent = `${cur + 1} / ${tabs.length}`;
+    if (focus) tabs[cur].focus();
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
+    t.addEventListener('click', () => select(i));
     t.addEventListener('keydown', (e) => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length];
-      select(n); n.focus();
+      if (d) select(i + d, true);
     });
+  });
+  box.querySelector('.tab-prev')?.addEventListener('click', () => select(cur - 1));
+  box.querySelector('.tab-next')?.addEventListener('click', () => select(cur + 1));
+  const stage = box.querySelector('.tab-stage');
+  let x0 = null, y0 = null;
+  stage?.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage?.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select(cur + (dx < 0 ? 1 : -1));
   });
 });
