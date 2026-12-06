@@ -4,11 +4,11 @@
    作品は明るい緑みの台紙（plate）に載せて見せる。
 ------------------------------------------------------------ */
 :root {
-  --paper: #f5f7f3;
-  --plate: #eaf0eb;
+  --paper: #fbfaf6;
+  --plate: #f1eee6;
   --ink: #24332b;
   --sub: #5f6862;
-  --line: #d3ddd5;
+  --line: #e1ddd2;
   --accent: #2e5e4e;
 
   --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -287,7 +287,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .ba-list { display: grid; gap: 16px; }
 /* 見出しごとに背景色を交互に変えて、改善事例を1ブロックずつ区切る */
 .ba { padding: clamp(20px, 3vw, 36px); background: var(--plate); border-radius: 4px; }
-.ba:nth-child(even) { background: #e3ebee; }
+.ba:nth-child(even) { background: #e9eee6; }
 .ba-title { font-size: 1rem; font-weight: 700; margin: 0 0 20px; }
 .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .ba .zoom { aspect-ratio: auto; }
