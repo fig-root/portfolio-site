@@ -476,3 +476,11 @@ p, li, dd { text-wrap: pretty; }
 .compare-col dt { font-size: var(--fs-small); color: var(--sub); margin-bottom: 4px; }
 .compare-col dd { font-size: var(--fs-body); line-height: 1.7; }
 @media (max-width: 960px) { .compare { grid-template-columns: 1fr; } }
+
+/* About の最後：読み終えたら作品か連絡先へ進めるように */
+.about-next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 48px 0 96px; border-top: 1px solid var(--line); }
+.about-next a { display: block; padding: 28px 32px; border-radius: 6px; background: var(--plate); text-decoration: none; font-size: var(--fs-lead); font-weight: 700; letter-spacing: 0.06em; transition: background-color .2s, color .2s; }
+.about-next small { display: block; margin-bottom: 6px; font-size: var(--fs-small); font-weight: 400; color: var(--sub); transition: color .2s; }
+.about-next a:hover { background: var(--accent); color: var(--paper); }
+.about-next a:hover small { color: #cfe0d6; }
+@media (max-width: 720px) { .about-next { grid-template-columns: 1fr; } }

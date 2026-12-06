@@ -240,6 +240,10 @@ def build_about() -> str:
   <section class="block block--media"><h2 class="block-title">担当領域</h2><ul class="roles">{roles}</ul></section>
   <section class="block block--media"><h2 class="block-title">ツール</h2><dl class="toolsets">{tools}</dl></section>
   <section class="block block--media"><h2 class="block-title">資格</h2><ul class="licenses">{lic}</ul></section>
+  <nav class="about-next" aria-label="次に見るページ">
+    <a href="index.html#works"><small>次に見る</small>作品を見る</a>
+    <a href="index.html#contact"><small>お仕事のご相談</small>お問い合わせ</a>
+  </nav>
 </article>"""
     pre = [image(SITE["photo"])[0]] if SITE.get("photo") else []
     return page("About", body, base, "about", "小池菜月の経歴、デザインで大切にしていること、担当領域、使用ツール、資格。", preload=pre)
