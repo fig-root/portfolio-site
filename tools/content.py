@@ -124,7 +124,7 @@ WORKS = [
         "slug": "asset-hub-design-system",
         "category": "uiux",
         "title": "社内物件管理システム（営業用）デザインシステム",
-        "tags": "UI/UX | デザインシステム",
+        "tags": "UI/UX | デザイン・実装",
         "summary": "営業スタッフが使う社内物件管理システムのデザインシステム。カラーやタイポグラフィから、フォーム・ナビゲーション・アニメーションまでの部品を定義。",
         "meta": [("担当", "デザインシステムの設計・構築、実装"), ("ツール", "Figma、Claude Code")],
         "cover": "uiux/web3_ds_overview",
