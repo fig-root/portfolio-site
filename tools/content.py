@@ -202,7 +202,7 @@ WORKS = [
         "tags": "Ad | デザイン",
         "summary": "マンション買取サービスの認知拡大と、無料AI査定への誘導を目的にした広告バナー。",
         "meta": [("担当", "デザイン"), ("期間", "2023.9 - 2025.5"), ("ツール", "Illustrator")],
-        "cover": "banner/ad_urenai",
+        "cover": "banner/ad_ai",
         "sections": [
             ("課題", "マンションを売りたい人に向けて、買取サービスの存在と「無料AI査定」を知ってもらい、査定の入口まで連れてくる必要がありました。"),
             ("取り組み", "訴求ごとにターゲットを想定し、見せ方を変えました。AIの先進性を伝えるものはネイビーと黄色でまとめ、手数料の安さを伝えるものは数字を大きく、売れにくい物件の悩みに寄り添うものは写真で現実感を出しています。"),
@@ -210,7 +210,7 @@ WORKS = [
         "results": ["ターゲット別に見せ方を使い分け", "「無料AI査定」の心理的ハードルを下げるデザイン", "ブランドの存在感とCTAの訴求を両立"],
         "reflection": "切り口を変えるだけで、同じサービスでも届く相手が変わることを学びました。",
         "gallery_title": "バナー",
-        "gallery_grid": [("banner/ad_urenai", "売れない原因の見直し"), ("banner/ad_ai", "AIで査定する時代"), ("banner/ad_3days", "最短3日で売却"), ("banner/ad_100man", "仲介手数料0円"), ("banner/ad_setsuyaku", "不動産の節約術"), ("banner/ad_koredemo", "これでも売れるの？")],
+        "gallery_grid": [("banner/ad_ai", "AIで査定する時代"), ("banner/ad_urenai", "売れない原因の見直し"), ("banner/ad_3days", "最短3日で売却"), ("banner/ad_100man", "仲介手数料0円"), ("banner/ad_setsuyaku", "不動産の節約術"), ("banner/ad_koredemo", "これでも売れるの？")],
     },
     {
         "slug": "event-banner",

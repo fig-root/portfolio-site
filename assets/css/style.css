@@ -206,9 +206,15 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .licenses span { display: block; font-family: var(--font-en); color: var(--sub); font-size: var(--fs-small); margin-bottom: 4px; }
 
 /* Work detail: 左に作品、右に概要の表 */
+/* 作品ページ上部の戻るリンク。左向きの山形は線で描く */
+.back { margin: clamp(24px, 4vw, 40px) 0 clamp(24px, 3vw, 36px); font-size: var(--fs-small); }
+.back-link { display: inline-flex; align-items: center; gap: 10px; color: var(--sub); text-decoration: none; letter-spacing: 0.08em; transition: color .2s; }
+.back-link::before { content: ""; width: 7px; height: 7px; border-left: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); transition: transform .3s cubic-bezier(.2,.6,.2,1); }
+.back-link:hover { color: var(--accent); }
+.back-link:hover::before { transform: translateX(-3px) rotate(45deg); }
 .work-head {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 72px); align-items: start;
-  padding: clamp(40px, 6vw, 80px) 0 80px;
+  padding: 0 0 80px;
 }
 .work-info { position: sticky; top: 96px; }
 .work-cat { font-size: var(--fs-small); margin-bottom: 12px; }

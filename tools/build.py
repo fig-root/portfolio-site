@@ -262,7 +262,8 @@ def build_work(i: int, w: dict) -> str:
         hero = f'''<figure class="plate plate--hero plate--lp"><div class="lp-frame" tabindex="0" aria-label="LP全体（スクロールできます）"><img src="{base}{path}" alt="{esc(w['title'])} の全体" width="{iw}" height="{ih}" fetchpriority="high" decoding="async"></div><figcaption>枠の中をスクロールすると、LP全体を見られます</figcaption></figure>'''
     else:
         hero = f'<figure class="plate plate--hero">{img_tag(w["cover"], w["title"], base, eager=True, crop=w.get("cover_crop"))}</figure>'
-    body = f"""<article class="work">
+    body = f"""<p class="back"><a class="back-link" href="../index.html#works-{cat['id']}">作品一覧に戻る</a></p>
+<article class="work">
   <header class="work-head">
     {hero}
     <div class="work-info">
