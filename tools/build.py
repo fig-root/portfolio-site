@@ -227,6 +227,8 @@ def build_work(i: int, w: dict) -> str:
     sections = "".join(f'<section class="block"><h2 class="block-title">{esc(h)}</h2><p>{esc(t)}</p></section>' for h, t in w["sections"])
     results = "".join(f"<li>{esc(r)}</li>" for r in w["results"])
     parts = [f"""<section class="block"><h2 class="block-title">成果</h2><ul class="results">{results}</ul></section>"""]
+    if w.get("reflection"):
+        parts.append(f'<section class="block"><h2 class="block-title">振り返り</h2><p>{esc(w["reflection"])}</p></section>')
     if w.get("gallery"):
         figs = "".join(f'<figure>{img_tag(n, a, base)}<figcaption>{esc(a)}</figcaption></figure>' for n, a in w["gallery"])
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(w["gallery_title"])}</h2><div class="stack">{figs}</div></section>')
