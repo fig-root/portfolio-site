@@ -90,16 +90,33 @@ document.querySelectorAll('.contact-form').forEach((form) => {
     const fields = [...form.querySelectorAll('[required]')];
     let firstBad = null;
     fields.forEach((f) => {
-      const bad = !f.value.trim() || (f.type === 'email' && !f.checkValidity());
+      // メールは「@」の後ろに「.」を含むドメインまで必要（abc@example のような形は通さない）
+      const bad = !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(f.value.trim()));
       f.setAttribute('aria-invalid', bad);
       if (bad && !firstBad) firstBad = f;
     });
-    if (firstBad) { say('未入力または形式が正しくない項目があります。', 'error'); firstBad.focus(); return; }
+    if (firstBad) {
+      const msg = firstBad.type === 'email' && firstBad.value.trim()
+        ? 'メールアドレスの形式が正しくありません（例：name@example.com）。'
+        : '未入力または形式が正しくない項目があります。';
+      say(msg, 'error'); firstBad.focus(); return;
+    }
     if (!form.action || !form.getAttribute('action')) { say('現在フォームは準備中です。お手数ですが、下のメールアドレスへご連絡ください。', 'error'); return; }
     button.disabled = true; say('送信しています…');
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok) {
+        // Formspree が入力内容を受け付けなかった場合は、その項目を示す
+        const data = await res.json().catch(() => ({}));
+        const emailErr = (data.errors || []).some((x) => x.field === 'email');
+        if (emailErr) {
+          const f = form.querySelector('[name="email"]');
+          f.setAttribute('aria-invalid', 'true'); f.focus();
+          say('メールアドレスを確認してください。受け付けられない形式です。', 'error');
+          return;
+        }
+        throw new Error(res.status);
+      }
       form.reset();
       say('送信しました。内容を確認のうえ、ご連絡いたします。', 'ok');
     } catch {
