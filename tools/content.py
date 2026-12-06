@@ -129,7 +129,6 @@ WORKS = [
         "tags": "UI/UX | デザインシステム",
         "summary": "物件管理システム「Asset HUB」のデザインシステム。カラーやタイポグラフィから、フォーム・ナビゲーション・アニメーションまでの部品を定義。",
         "meta": [("担当", "デザインシステムの設計・構築"), ("ツール", "Figma")],
-        "url": "https://hn-asset-hub.com/design-system",
         "cover": "uiux/web3_ds_overview",
         "thumb": "uiux/ds_top",
         "cover_crop": 0.62,
