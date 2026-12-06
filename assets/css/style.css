@@ -89,7 +89,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- Top: intro ---------- */
 /* 英字の名前を大きく組み、それ以外は静かに。ページで一番強い要素はここだけ */
-.intro { position: relative; padding: clamp(56px, 10vw, 136px) 0 clamp(72px, 10vw, 136px); color: var(--paper); }
+.intro { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 7vw, 96px); color: var(--paper); }
 /* 名前まわりだけ常磐色の面を画面幅いっぱいに敷く */
 .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); box-shadow: 0 0 0 100vmax var(--accent); clip-path: inset(0 -100vmax); }
 .intro .intro-lead span, .intro .intro-text p:not(:first-child) { color: #cfe0d6; }
@@ -121,7 +121,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   display: grid; grid-template-columns: var(--side) 1fr; column-gap: var(--gutter);
   padding: 80px 0 clamp(120px, 14vw, 180px); border-top: 1px solid var(--line);
 }
-.intro + .works { border-top: 0; }
+.intro + .works { border-top: 0; padding-top: 64px; }
 /* 分類メニュー：Worksの上に置き、スクロール中もヘッダーの下に残る */
 .works-nav {
   position: sticky; top: 84px; z-index: 5;
@@ -393,6 +393,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .rows--wide > div { grid-template-columns: 1fr; gap: 4px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .ba-pair { grid-template-columns: 1fr; gap: 20px; }
+  /* トップの1画面目に作品の入口が見えるよう、名前まわりの余白を詰める */
+  .intro { padding: 40px 0 44px; }
+  .intro-body { margin-top: 24px; }
+  .intro + .works { padding-top: 48px; }
   /* ページ送りは上下に並べ、長い作品名でも左右の高さがずれないようにする */
   .pager { grid-template-columns: 1fr; gap: 20px; }
   .pager-next { text-align: left; }

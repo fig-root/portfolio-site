@@ -166,7 +166,6 @@ def contact_block() -> str:
 
 def build_index() -> str:
     base = ""
-    intro = "".join(f"<p>{esc(p)}</p>" for p in SITE["intro"])
     groups = []
     for c in CATEGORIES:
         items = [w for w in WORKS if w["category"] == c["id"]]
@@ -187,7 +186,7 @@ def build_index() -> str:
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
     <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
-    <div class="intro-text"><p>{esc(SITE['lead'])}</p>{intro}<p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
+    <div class="intro-text"><p>{esc(SITE['lead'])}</p><p>{esc(SITE['top_intro'])}</p><p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
   </div>
 </section>
 <section id="works" class="works">
