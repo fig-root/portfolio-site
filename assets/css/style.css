@@ -256,7 +256,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .plate--hero img { max-height: 78vh; width: auto; }
 .plate--hero > img { filter: drop-shadow(0 1px 3px rgba(31,35,38,.12)); }
 .plate--lp { display: block; }
-.lp-frame { width: min(390px, 100%); height: min(78vh, 760px); margin: 0 auto; overflow-y: auto; background: #fff; box-shadow: 0 1px 3px rgba(31,35,38,.12); overscroll-behavior: contain; }
+/* スマホ画面（390×844）と同じ比率で見せる。画面が低いときは比率を保ったまま縮める */
+.lp-frame { width: min(390px, 100%, calc(86vh * 390 / 844)); aspect-ratio: 390 / 844; height: auto; margin: 0 auto; overflow-y: auto; background: #fff; box-shadow: 0 1px 3px rgba(31,35,38,.12); overscroll-behavior: contain; }
 .lp-frame img { width: 100%; max-height: none; box-shadow: none; }
 .plate--lp figcaption { margin-top: 16px; text-align: center; font-size: var(--fs-small); color: var(--sub); }
 .plate--detail { padding: clamp(20px, 4vw, 56px); margin: 0 0 16px; }
@@ -278,6 +279,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .grid-caption { margin: 8px 0 0; font-size: .8125rem; line-height: 1.6; color: var(--sub); }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--wide .zoom { aspect-ratio: 16 / 10; }
+.grid--wide .zoom img { inset: 7%; width: 86%; height: 86%; }
 .grid--other { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .grid--other li { background: none; }
 .grid--other .zoom { background: var(--plate); }
