@@ -1,4 +1,4 @@
-// 作品画像：画面に入ったら一度だけゆっくり表示する
+// 作品画像（ファーストビュー以外）：画面に入る少し手前で、読み込み後に一度だけ静かに表示する
 const shown = (img) => img.classList.add('is-shown');
 const io = 'IntersectionObserver' in window
   ? new IntersectionObserver((entries) => {
@@ -8,9 +8,9 @@ const io = 'IntersectionObserver' in window
         if (img.complete) shown(img); else img.addEventListener('load', () => shown(img), { once: true });
         io.unobserve(img);
       });
-    }, { rootMargin: '0px 0px -10% 0px' })
+    }, { rootMargin: '0px 0px 15% 0px' })
   : null;
-document.querySelectorAll('.plate img, .stack img').forEach((img) => (io ? io.observe(img) : shown(img)));
+document.querySelectorAll('.plate img:not(.is-eager), .stack img:not(.is-eager)').forEach((img) => (io ? io.observe(img) : shown(img)));
 
 // 作品画像の拡大表示
 const lightbox = document.querySelector('.lightbox');

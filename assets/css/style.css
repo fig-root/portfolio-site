@@ -26,7 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   margin: 0;
   background: var(--paper);
@@ -137,7 +137,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   transition: background-color .2s, color .2s;
 }
 .works-nav a:hover, .works-nav a[aria-current="true"] { background: var(--accent); color: var(--paper); }
-.works-group { scroll-margin-top: 64px; }
+/* アンカーで移動したとき、固定のヘッダー＋分類バー（下端 約141px）の下に24pxほど余白をとって止める。
+   html の scroll-padding-top（96px）に足されるので、ここは差分の68px */
+.works-group { scroll-margin-top: 68px; }
 .works-group + .works-group { margin-top: 88px; }
 .group-title {
   display: flex; align-items: baseline; gap: 12px;
@@ -346,6 +348,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .timeline-item::before { left: -28px; top: 6px; }
   .timeline-year { position: static; display: block; margin-bottom: 4px; }
   .cards { grid-template-columns: 1fr; gap: 40px; }
+  /* 375px幅でも名前が折り返さず、ヘッダーが1行に収まるよう左右の余白と間隔を少し詰める */
+  .site-header { padding: 16px 18px; }
+  .site-nav { gap: 16px; }
+  .works-group { scroll-margin-top: 60px; } /* 96 + 60 = 分類バー下端 約133px + 余白 */
   .works-nav { top: 76px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
   .works-nav a { flex: none; }
   .rows--wide > div { grid-template-columns: 1fr; gap: 4px; }
@@ -355,13 +361,13 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .pager-index { grid-column: 1 / -1; grid-row: 2; text-align: center; }
 }
 
-/* 作品画像はゆっくり一度だけ現れる（JSが有効なときだけ） */
-.js .plate img, .js .stack img { opacity: 0; filter: blur(8px); transition: opacity 1s ease-out, filter 1s ease-out, transform .5s cubic-bezier(.2,.6,.2,1); }
-.js .plate img.is-shown, .js .stack img.is-shown { opacity: 1; filter: none; }
-.js .card .plate img.is-shown { filter: drop-shadow(0 1px 2px rgba(31,35,38,.14)); }
+/* 作品画像：ファーストビューの画像（.is-eager）は最初から表示。
+   それ以外は読み込み後に短く静かにフェードインする（ぼかしは使わない。JSが有効なときだけ） */
+.js .plate img:not(.is-eager), .js .stack img:not(.is-eager) { opacity: 0; transition: opacity .5s ease-out, transform .5s cubic-bezier(.2,.6,.2,1); }
+.js .plate img.is-shown, .js .stack img.is-shown { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .plate img, .js .stack img { opacity: 1; filter: none; }
+  .js .plate img, .js .stack img { opacity: 1; }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
 
@@ -407,3 +413,9 @@ p, li, dd { text-wrap: pretty; }
 .work .results li::before { background: var(--accent); height: 2px; }
 .work-cat a { color: var(--accent); font-weight: 700; letter-spacing: .08em; }
 .work-cat a:hover { color: var(--ink); }
+
+/* ---------- 404 ---------- */
+.notfound { min-height: 60vh; padding: clamp(80px, 14vw, 160px) 0 clamp(96px, 14vw, 180px); }
+.notfound-code { font-family: var(--font-en); font-size: var(--fs-title); font-weight: 500; line-height: 1.2; color: var(--accent); }
+.notfound-title { margin-top: 12px; font-size: var(--fs-lead); font-weight: 700; letter-spacing: 0.08em; }
+.notfound-text { margin: 16px 0 32px; color: var(--sub); }

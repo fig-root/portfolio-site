@@ -56,15 +56,21 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
 
 def img_tag(name: str, alt: str, base: str, cls: str = "", eager: bool = False, crop: float | None = None) -> str:
     path, w, h = image(name, crop)
-    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    # ファーストビューの画像はフェード演出をかけず、最初から鮮明に出す
+    cls = " ".join(x for x in (cls, "is-eager" if eager else "") if x)
     c = f' class="{cls}"' if cls else ""
-    return f'<img src="{base}{path}" alt="{esc(alt)}" width="{w}" height="{h}" {loading} decoding="async"{c}>'
+    decoding = "" if eager else ' decoding="async"'
+    return f'<img src="{base}{path}" alt="{esc(alt)}" width="{w}" height="{h}" {loading}{decoding}{c}>'
 
 
-def page(title: str, body: str, base: str, current: str, description: str = "") -> str:
+def page(title: str, body: str, base: str, current: str, description: str = "", preload: list[str] | None = None) -> str:
     robots = '\n<meta name="robots" content="noindex, nofollow">' if SITE["noindex"] else ""
     full_title = f"{title} | {SITE['title']}" if title else SITE["title"]
     desc = description or SITE["description"]
+
+    # ファーストビューの画像はHTMLを読み始めた時点で取りに行く
+    pre = "".join(f'\n<link rel="preload" as="image" href="{base}{p}" fetchpriority="high">' for p in (preload or []))
 
     def nav(href: str, label: str, key: str) -> str:
         cur = ' aria-current="page"' if key == current else ""
@@ -92,7 +98,7 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{base}assets/css/style.css">
+<link rel="stylesheet" href="{base}assets/css/style.css">{pre}
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -117,12 +123,12 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 """
 
 
-def work_card(w: dict, base: str) -> str:
+def work_card(w: dict, base: str, eager: bool = False) -> str:
     # thumb があればTOP画面を台紙いっぱいに見せ、なければ cover を台紙に載せる
     if w.get("thumb"):
-        plate = f'<span class="plate plate--fill">{img_tag(w["thumb"], "", base)}</span>'
+        plate = f'<span class="plate plate--fill">{img_tag(w["thumb"], "", base, eager=eager)}</span>'
     else:
-        plate = f'<span class="plate">{img_tag(w["cover"], "", base, crop=w.get("cover_crop"))}</span>'
+        plate = f'<span class="plate">{img_tag(w["cover"], "", base, eager=eager, crop=w.get("cover_crop"))}</span>'
     return f"""<li class="card">
   <a href="{base}works/{w['slug']}.html">
     {plate}
@@ -151,7 +157,8 @@ def build_index() -> str:
         items = [w for w in WORKS if w["category"] == c["id"]]
         if not items:
             continue
-        cards = "\n".join(work_card(w, base) for w in items)
+        # 最初の分類の1段目（2枚）はファーストビューに入りうるので先に読む
+        cards = "\n".join(work_card(w, base, eager=not groups and i < 2) for i, w in enumerate(items))
         groups.append(f"""<section class="works-group" id="works-{c['id']}" aria-labelledby="h-{c['id']}">
   <h3 class="group-title" id="h-{c['id']}">{esc(c['label'])}</h3>
   <ul class="cards{' cards--3' if len(items) == 3 else ''}">
@@ -202,7 +209,7 @@ def build_about() -> str:
         for i, (h, t) in enumerate(ABOUT["principles"], 1))
     roles = "".join(f'<li class="role"><h3>{esc(h)}</h3><ul class="chips">{chips(xs)}</ul></li>' for h, xs in ABOUT["roles"])
     tools = "".join(f'<div class="toolset"><dt>{esc(h)}</dt><dd><ul class="chips chips--quiet">{chips(xs)}</ul></dd></div>' for h, xs in ABOUT["tools"])
-    lic = "".join(f'<li><span>{esc(y)}</span>{esc(t)}</li>' for y, t in ABOUT["licenses"])
+    lic = "".join(f'<li>{f"<span>{esc(y)}</span>" if y else ""}{esc(t)}</li>' for y, t in ABOUT["licenses"])
     intro = "".join(f"<p>{esc(p)}</p>" for p in SITE["intro"])
     photo = f'<figure class="about-photo">{img_tag(SITE["photo"], SITE["name_ja"], base, eager=True)}</figure>' if SITE.get("photo") else ""
     body = f"""<article class="about">
@@ -220,7 +227,8 @@ def build_about() -> str:
   <section class="block block--media"><h2 class="block-title">ツール</h2><dl class="toolsets">{tools}</dl></section>
   <section class="block block--media"><h2 class="block-title">資格</h2><ul class="licenses">{lic}</ul></section>
 </article>"""
-    return page("About", body, base, "about", "小池菜月の経歴、デザインで大切にしていること、担当領域、使用ツール、資格。")
+    pre = [image(SITE["photo"])[0]] if SITE.get("photo") else []
+    return page("About", body, base, "about", "小池菜月の経歴、デザインで大切にしていること、担当領域、使用ツール、資格。", preload=pre)
 
 
 def grid(items: list, base: str) -> str:
@@ -288,9 +296,10 @@ def build_work(i: int, w: dict) -> str:
 
     if w.get("lp"):
         path, iw, ih = image(w["lp"])
-        hero = f'''<figure class="plate plate--hero plate--lp"><div class="lp-frame" tabindex="0" aria-label="LP全体（スクロールできます）"><img src="{base}{path}" alt="{esc(w['title'])} の全体" width="{iw}" height="{ih}" fetchpriority="high" decoding="async"></div><figcaption>枠の中をスクロールすると、LP全体を見られます</figcaption></figure>'''
+        hero = f'''<figure class="plate plate--hero plate--lp"><div class="lp-frame" tabindex="0" aria-label="LP全体（スクロールできます）"><img src="{base}{path}" alt="{esc(w['title'])} の全体" width="{iw}" height="{ih}" loading="eager" fetchpriority="high" class="is-eager"></div><figcaption>枠の中をスクロールすると、LP全体を見られます</figcaption></figure>'''
     else:
         hero = f'<figure class="plate plate--hero">{img_tag(w["cover"], w["title"], base, eager=True, crop=w.get("cover_crop"))}</figure>'
+        path = image(w["cover"], w.get("cover_crop"))[0]
     body = f"""<p class="back"><a class="back-link" href="../index.html#works-{cat['id']}">作品一覧に戻る</a></p>
 <article class="work">
   <header class="work-head">
@@ -309,10 +318,26 @@ def build_work(i: int, w: dict) -> str:
   {pager}
 </article>
 <dialog class="lightbox" aria-label="拡大表示"><button type="button" class="lightbox-close" aria-label="閉じる">閉じる</button><img alt=""></dialog>"""
-    return page(w["title"], body, base, "works", w["summary"])
+    return page(w["title"], body, base, "works", w["summary"], preload=[path])
+
+
+def build_404() -> str:
+    # どの階層のURLでも表示されるので、リンクはルートからの絶対パスにする
+    base = "/"
+    body = """<section class="notfound">
+  <p class="notfound-code">404</p>
+  <h1 class="notfound-title">ページが見つかりませんでした</h1>
+  <p class="notfound-text">URLが間違っているか、ページが移動・削除された可能性があります。</p>
+  <p><a class="text-link" href="/">トップへ戻る</a></p>
+</section>"""
+    html = page("ページが見つかりませんでした", body, base, "")
+    if not SITE["noindex"]:
+        html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+    return html
 
 
 def main() -> None:
+    (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
     (ROOT / "index.html").write_text(build_index(), encoding="utf-8")
     (ROOT / "about.html").write_text(build_about(), encoding="utf-8")
     (ROOT / "works").mkdir(exist_ok=True)
