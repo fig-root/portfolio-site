@@ -363,3 +363,19 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
 }
 /* 本文は最終行が1〜2文字だけにならないように整える */
 p, li, dd { text-wrap: pretty; }
+
+/* ---------- Tabs（作品内の資料を1枚ずつ大きく見せる） ---------- */
+.tab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab-list [role="tab"] {
+  font: inherit; font-size: var(--fs-small); letter-spacing: 0.06em; color: var(--sub);
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.tab-list [role="tab"]:hover { color: var(--ink); border-color: var(--ink); }
+.tab-list [role="tab"][aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab-list [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab-panel { background: var(--plate); padding: clamp(12px, 2vw, 24px); }
+.tab-panel .zoom { aspect-ratio: auto; padding: 0; }
+.tab-panel .zoom img { position: static; display: block; width: 100%; height: auto; filter: none; }
+.tab-panel .zoom:hover img { transform: none; }
+.tab-note { margin: 8px 0 0; font-size: .8125rem; color: var(--sub); }

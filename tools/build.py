@@ -40,7 +40,7 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
         im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
         if crop:
             im = im.crop((0, 0, im.width, min(im.height, round(im.width * crop))))
-        max_w = 800 if (name.startswith("lp/") and not crop) else MAX_W
+        max_w = 800 if (name.startswith("lp/") and not crop) else 2400 if name.startswith("uiux/web3_ds_") else MAX_W
         if im.width > max_w:
             im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
@@ -261,7 +261,12 @@ def build_work(i: int, w: dict) -> str:
         parts.append(f'<section class="block block--media"><h2 class="block-title">UI/UXの改善</h2><div class="ba-list">{"".join(ba(x, base) for x in w["improvements"])}</div></section>')
     if w.get("extra"):
         e = w["extra"]
-        media = (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
+        tabs = ""
+        if e.get("tabs"):
+            btns = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}">{esc(a)}</button>' for k, (n, a) in enumerate(e["tabs"]))
+            panels = "".join(f'<div class="tab-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if k == 0 else " hidden"}><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></div>' for k, (n, a) in enumerate(e["tabs"]))
+            tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{panels}<p class="tab-note">画像を押すと拡大できます</p></div>'
+        media = tabs + (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
     for key in ("gallery_grid", "gallery2_grid"):
         if w.get(key):
