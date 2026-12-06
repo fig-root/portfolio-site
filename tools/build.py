@@ -77,9 +77,17 @@ def page(title: str, body: str, base: str, current: str, description: str = "") 
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(SITE['title'])}">
+<meta property="og:image" content="{SITE['url']}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{base}assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="{base}assets/favicon.png">
+<link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{base}assets/css/style.css">
 </head>
 <body>
@@ -146,6 +154,9 @@ def build_index() -> str:
 {cards}
   </ul>
 </section>""")
+    nav = "".join(
+        f'<a href="#works-{c["id"]}">{esc(c["label"])}<span>{sum(1 for w in WORKS if w["category"] == c["id"])}</span></a>'
+        for c in CATEGORIES if any(w["category"] == c["id"] for w in WORKS))
     body = f"""<section class="intro">
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
@@ -156,6 +167,7 @@ def build_index() -> str:
 <section id="works" class="works">
   <h2 class="section-title">Works<span>制作物</span></h2>
   <div class="works-body">
+  <nav class="works-nav" aria-label="作品の分類">{nav}</nav>
 {''.join(groups)}
   </div>
 </section>
