@@ -193,7 +193,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .about-intro p + p { margin-top: 1em; }
 .about-name { font-size: var(--fs-lead); font-weight: 700; letter-spacing: 0.12em; margin-bottom: 24px !important; }
 .about-name span { display: block; font-size: var(--fs-small); color: var(--sub); letter-spacing: 0.08em; font-weight: 400; }
-.about-photo { grid-column: 3; grid-row: 1 / span 2; width: 220px; }
+.about-photo { grid-column: 3; grid-row: 1 / span 2; width: 176px; }
 .about-photo img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
 /* About：線ではなく余白と面で区切る */
 .about .block { border-top: 0; padding: 56px 0; }
@@ -325,7 +325,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .section-title { margin-bottom: 40px; }
   .block-title { grid-row: auto; margin-bottom: 16px; }
   .block > :not(.block-title) { grid-column: 1; }
-  .about-photo { grid-column: 1; grid-row: auto; width: 160px; margin: 32px 0; }
+  .about-photo { grid-column: 1; grid-row: auto; width: 128px; margin: 32px 0; }
   .about-intro, .about-photo ~ .about-intro { grid-column: 1; }
   .about-head .page-title { margin-bottom: 8px; }
   .principles, .roles, .licenses, .toolsets { grid-template-columns: 1fr; }
