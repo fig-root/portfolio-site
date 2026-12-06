@@ -269,7 +269,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .stack figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--sub); text-align: center; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.grid li { background: var(--plate); }
+.grid li { background: none; }
+.grid .zoom { background: var(--plate); }
+.grid-caption { margin: 8px 0 0; font-size: .8125rem; line-height: 1.6; color: var(--sub); }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 .grid--other { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }

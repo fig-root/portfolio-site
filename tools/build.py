@@ -221,7 +221,7 @@ def build_about() -> str:
 
 def grid(items: list, base: str) -> str:
     cls = "grid grid--2" if len(items) in (2, 4) else "grid grid--4" if len(items) == 8 else "grid"
-    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></li>' for n, a in items)
+    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="grid-caption">{esc(a)}</p></li>' for n, a in items)
     return f'<ul class="{cls}">{cells}</ul>'
 
 

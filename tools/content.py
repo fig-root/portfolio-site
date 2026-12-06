@@ -306,16 +306,13 @@ WORKS = [
         "gallery_title": "年賀状",
         "gallery_grid": [("graphic/nenga_2026", "年賀状 2026（グループ会社）"), ("graphic/nenga_2026_kaitry", "年賀状 2026（自社サービス）"), ("graphic/nenga_2025", "年賀状 2025（本社）")],
         "gallery2_title": "ポスティングチラシ",
-        "gallery2_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_1", "販売チラシ オープンハウス"), ("flyer/openhouse_2", "販売チラシ オープンハウス"), ("flyer/viewing", "販売チラシ 内覧"), ("flyer/reformed", "販売チラシ リフォーム済物件")],
+        "gallery2_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_1", "販売チラシ オープンハウス（toC）"), ("flyer/openhouse_2", "販売チラシ オープンハウス（toC）"), ("flyer/viewing", "販売チラシ 内覧（toC）"), ("flyer/reformed", "販売チラシ リフォーム済物件（toC）"), ("flyer/sumurie", "販売チラシ 住むりえ（toC）"), ("flyer/rent_property", "購入訴求チラシ（toB 賃貸）物件掲載版"), ("flyer/fax_okayama", "買取訴求FAX（toB 仲介）")],
     },
 ]
 
 # 詳細ページを持たない公開済みの制作物（物量を見せるため小さく並べる）。(画像名, 一言)
 # koさんがFigmaの「制作物」ページから書き出した画像を _src/img/other/ に置いて追加する。
 OTHER_WORKS: list[tuple[str, str]] = [
-    ("other/sumurie", "物件チラシ「住むりえ」"),
-    ("other/fax_okayama", "不動産業者向けFAXチラシ"),
-    ("other/rent_flyer", "賃貸チラシ"),
 ]
 
 ABOUT = {
