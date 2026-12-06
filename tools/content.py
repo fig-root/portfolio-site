@@ -36,17 +36,25 @@ WORKS = [
         "summary": "仲介業者向けの物件検索サイト。登録フローの簡略化、UI/UX改善、デザインシステムの構築を担当。",
         "meta": [("対象", "仲介業者（toB）"), ("担当", "UI/UXデザイン、デザインシステム、ディレクション"), ("期間", "約6ヶ月（2024.12 - 2025.5）"), ("ツール", "Figma")],
         "url": "https://homenet-estate.com/",
-        "cover": "web1_mockup",
+        "cover": "uiux/web1_cover",
         "sections": [
             ("課題", "既存サイトのサポート終了に伴い移行が必要でした。社内スタッフは他の物件掲載サイトと管理画面が分かれていて物件登録が二度手間になり、仲介業者は検索しにくく必要な情報にたどり着きにくい状態でした。"),
             ("取り組み", "社内ヒアリングで課題を整理し、UIを全面的に刷新しました。既存ユーザーが戸惑わないよう構成は維持しつつ、使いにくい箇所を改善。デザインシステムも一から構築し、運用コストを下げました。"),
         ],
         "results": ["管理画面の統一で、4サイトへの一括反映を実現", "使いやすさと業務効率を両立", "コンポーネントとカラー定義の整備で、新規ページ追加時の設計判断の時間を短縮"],
-        "gallery_title": "UI/UXの改善",
-        "gallery": [("web1_improve1", "エリア選択の改善"), ("web1_improve2", "お知らせ整理の改善"), ("web1_improve3", "検索条件の改善"), ("web1_improve4", "登録情報反映の改善")],
+        "improvements": [
+            {"title": "エリア選択の改善", "image": "web1_improve1"},
+            {"title": "お知らせ整理の改善", "image": "web1_improve2"},
+            {"title": "検索条件の改善",
+             "before": "uiux/web1_search_before", "before_notes": ["検索条件の項目が少なく絞り込みがしづらい"],
+             "after": "uiux/web1_search_after", "after_notes": ["エリア・物件種別・価格など検索項目を大幅に拡充", "必要な条件で素早く絞り込めるUIを実現"]},
+            {"title": "登録情報反映の改善",
+             "before": "uiux/web1_list_before", "before_notes": ["Excelで更新しPDF変換→アップロードの手順が手間", "絞り込み機能がなく不要な情報も混ざる"],
+             "after": "uiux/web1_list_after", "after_notes": ["システム登録情報を自動で一覧化、リアルタイムで情報を反映", "ステータス・エリアなどで絞り込める機能を追加"]},
+        ],
         "extra": {
             "title": "デザインシステム",
-            "image": ("web1_designsystem", "デザインシステムのカラーとコンポーネント定義"),
+            "images": [("uiux/web1_ds_colors", "カラー定義"), ("uiux/web1_ds_typography", "タイポグラフィ定義"), ("uiux/web1_ds_button", "ボタンの状態定義")],
             "text": "カラー、タイポグラフィ、ボタン、アイコンなどのUIコンポーネントをFigma上で一から定義。誰が担当しても統一感を保てるデザインシステムを構築しました。コンポーネントの再利用で修正工数を減らし、新規ページもシステムに沿ってすぐ対応できるようになりました。",
         },
     },
@@ -58,14 +66,22 @@ WORKS = [
         "summary": "仲介業者向けの支援ツール。利用者増に伴うUI/UX改善と、会員導線の再構築を担当。",
         "meta": [("対象", "仲介業者（toB）"), ("担当", "UI/UXデザイン、ディレクション"), ("期間", "約3ヶ月（2025.6 - 2025.8）"), ("ツール", "Figma")],
         "url": "https://pro.home-net.gr.jp/pro/top",
-        "cover": "web2_mockup",
+        "cover": "uiux/web2_cover",
         "sections": [
             ("課題", "利用者数の増加に伴い改善要望が増えていました。無料会員と有料会員の導線が複雑で登録フローがわかりにくく、継続利用率の向上が課題でした。"),
             ("取り組み", "社内ヒアリングで課題を整理し、会員区分を見直したうえで登録フローを再構築しました。コーポレートカラーを活かしながら画面を刷新し、シンプルで使いやすいUIを目指しました。"),
         ],
         "results": ["シンプルな登録フローで使いやすさを向上", "明るくリニューアル感のある画面デザインに刷新", "継続利用率の向上を目指した導線設計"],
-        "gallery_title": "UI/UXの改善",
-        "gallery": [("web2_improve1", "会員導線の改善"), ("web2_improve2", "入力フォームの改善")],
+        "improvements": [
+            {"title": "会員導線の改善",
+             "before": "uiux/web2_service_before", "before_notes": ["どこがボタンかわかりづらくアクションを起こしにくい", "無料・有料会員で使える機能の違いが伝わりにくい"],
+             "after": "uiux/web2_service_after", "after_notes": ["機能ごとにボタンを明確に分けて直感的に操作できる", "会員種別ごとの機能を視覚的に整理し違いが一目でわかる"]},
+            {"title": "入力フォームの改善",
+             "before": "uiux/web2_signup_before", "before_notes": ["必須項目が視覚的に区別されておらず入力ミスが起きやすい"],
+             "after": "uiux/web2_signup_after", "after_notes": ["必須項目をラベルで明示し入力ミスを防ぐUIに改善", "セクション分けと視覚的な整理で入力ストレスを軽減し離脱を防止"]},
+        ],
+        "gallery_title": "スマートフォン表示",
+        "gallery_grid": [("uiux/web2_phone", "スマートフォンでのトップ画面")],
     },
     {
         "slug": "property-management",
@@ -74,14 +90,31 @@ WORKS = [
         "tags": "UI/UX | デザイン",
         "summary": "自社保有物件の管理と案内業務を担う社内システム。現場の声をもとにUI/UXを改善。",
         "meta": [("対象", "社内スタッフ"), ("担当", "UI/UXデザイン"), ("期間", "随時進行中"), ("ツール", "Figma")],
-        "cover": "web3_mockup",
+        "cover": "uiux/web3_cover",
         "sections": [
             ("課題", "営業・事務スタッフが毎日使う物件管理画面ですが、情報の優先順位が整理されておらず、物件登録や必要なデータにたどり着くまでに手間がかかっていました。"),
             ("取り組み", "自分も利用者の一人として、多職種が毎日使うツールだからこそ誰もがストレスなく使える状態にしたいと考え、自主的に改善を始めました。効果の出やすい箇所から順に改善を重ねています。"),
         ],
         "results": ["社内スタッフから「使いやすくなった」と声をもらう", "ラベルやアンカーリンクの改善で操作のストレスを軽減", "現場ヒアリングをもとに、優先度の高い箇所から改善を継続"],
-        "gallery_title": "UI/UXの改善",
-        "gallery": [("web3_improve1", "スケジュール表示の改善"), ("web3_improve2", "検索フォームの改善"), ("web3_improve3", "入力フォームの改善"), ("web3_improve4", "エラー表示の改善")],
+        "improvements": [
+            {"title": "検索結果の凡例",
+             "before": "uiux/web3_legend_before", "before_notes": ["凡例が記載されておらず、色分けの違いがわかりづらい"],
+             "after": "uiux/web3_legend_after", "after_notes": ["凡例を追加し、各色の意味をひと目で確認できる"]},
+            {"title": "スケジュール表示の改善",
+             "before": "uiux/web3_schedule_before", "before_notes": ["予定を開かないと、詳細がわからない", "案内の種別や対応状況が区別できない"],
+             "after": "uiux/web3_schedule_after", "after_notes": ["案内の種別・対応状況をカラーラベルで一目で把握できる", "凡例表示で案内の種類を判別できる"]},
+            {"title": "入力フォームの改善",
+             "before": "uiux/web3_form_before", "before_notes": ["入力フォームがわかりづらい"],
+             "after": "uiux/web3_form_after", "after_notes": ["アンカーリンクで目的のセクションへすぐ移動できる", "見出しを追加しセクションが一目でわかる"]},
+            {"title": "エラー表示の改善",
+             "before": "uiux/web3_error_before", "before_notes": ["エラーがどこで起きているかわかりづらい", "どの項目がエラーになっているか一覧で確認できない"],
+             "after": "uiux/web3_error_after", "after_notes": ["エラーの項目名を表示し、該当箇所へアンカーで移動可能", "エラーバナーを上部固定表示し、スクロール中も状況を把握できる"]},
+        ],
+        "extra": {
+            "title": "デザインシステム",
+            "images": [("uiux/web3_ds_overview", "デザインシステムの全体"), ("uiux/web3_ds_color", "カラー定義"), ("uiux/web3_ds_shadow", "シャドウ定義"), ("uiux/web3_ds_animation", "ローディングのアニメーション")],
+            "text": "カラー、タイポグラフィ、シャドウから、フォーム、ナビゲーション、通知、アニメーションまで、画面で使う部品を一覧できるデザインシステムとして整理しました。",
+        },
     },
     {
         "slug": "lp-senior",
@@ -165,7 +198,7 @@ WORKS = [
     },
     {
         "slug": "boxing-kv",
-        "category": "ad",
+        "category": "graphic",
         "title": "スポンサー選手の試合告知",
         "tags": "SNS | デザイン",
         "summary": "スポンサーをしているボクシング選手の世界タイトルマッチ告知。SNS用に正方形と横長の2サイズで制作。",
@@ -233,6 +266,10 @@ WORKS = [
         "gallery2_grid": [("slides/flyer_1", "買取訴求チラシ（toC）"), ("slides/flyer_2", "購入訴求チラシ（toB 賃貸）"), ("slides/flyer_3", "購入訴求チラシ（toB 仲介）"), ("slides/flyer_4", "リフォーム訴求チラシ（toC）"), ("slides/flyer_5", "販売チラシ オープンハウス"), ("slides/flyer_6", "販売チラシ オープンハウス"), ("slides/flyer_7", "販売チラシ 内覧"), ("slides/flyer_8", "販売チラシ リフォーム済物件")],
     },
 ]
+
+# 詳細ページを持たない公開済みの制作物（物量を見せるため小さく並べる）。(画像名, 一言)
+# koさんがFigmaの「制作物」ページから書き出した画像を _src/img/other/ に置いて追加する。
+OTHER_WORKS: list[tuple[str, str]] = []
 
 ABOUT = {
     "career": [

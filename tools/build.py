@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content import ABOUT, CATEGORIES, SITE, WORKS  # noqa: E402
+from content import ABOUT, CATEGORIES, OTHER_WORKS, SITE, WORKS  # noqa: E402
 
 SRC = ROOT / "_src" / "img"
 OUT = ROOT / "assets" / "img"
@@ -154,8 +154,21 @@ def build_index() -> str:
 {''.join(groups)}
   </div>
 </section>
+{other_block(base)}
 {contact_block()}"""
     return page("", body, base, "works")
+
+
+def other_block(base: str) -> str:
+    """Other Works：詳細ページを持たない制作物。小さめのグリッドに一言を添え、クリックで拡大する。"""
+    if not OTHER_WORKS:
+        return ""
+    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="other-caption">{esc(a)}</p></li>' for n, a in OTHER_WORKS)
+    return f"""<section id="other-works" class="works works--other">
+  <h2 class="section-title">Other Works<span>その他の制作物</span></h2>
+  <div class="works-body"><ul class="grid grid--other">{cells}</ul></div>
+</section>
+<dialog class="lightbox" aria-label="拡大表示"><button type="button" class="lightbox-close" aria-label="閉じる">閉じる</button><img alt=""></dialog>"""
 
 
 def build_about() -> str:
@@ -186,8 +199,22 @@ def build_about() -> str:
 
 
 def grid(items: list, base: str) -> str:
+    cls = "grid grid--2" if len(items) in (2, 4) else "grid"
     cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></li>' for n, a in items)
-    return f'<ul class="grid">{cells}</ul>'
+    return f'<ul class="{cls}">{cells}</ul>'
+
+
+def ba(x: dict, base: str) -> str:
+    """改善事例 1件。before/after が揃っていれば左右に並べ、説明はテキストで添える。"""
+    if not x.get("after"):
+        return f'<article class="ba ba--single"><h3 class="ba-title">{esc(x["title"])}</h3><button type="button" class="zoom" data-zoom>{img_tag(x["image"], x["title"], base)}</button></article>'
+    sides = ""
+    for key, label, mark in (("before", "Before", "✕"), ("after", "After", "✓")):
+        if not x.get(key):
+            continue
+        notes = "".join(f'<li><span aria-hidden="true">{mark}</span>{esc(n)}</li>' for n in x.get(f"{key}_notes", []))
+        sides += f'<figure class="ba-side ba-side--{key}"><button type="button" class="zoom" data-zoom>{img_tag(x[key], f"{x['title']}（{label}）", base)}</button><figcaption><ul class="ba-notes">{notes}</ul></figcaption></figure>'
+    return f'<article class="ba"><h3 class="ba-title">{esc(x["title"])}</h3><div class="ba-pair">{sides}</div></article>'
 
 
 def build_work(i: int, w: dict) -> str:
@@ -203,9 +230,12 @@ def build_work(i: int, w: dict) -> str:
     if w.get("gallery"):
         figs = "".join(f'<figure>{img_tag(n, a, base)}<figcaption>{esc(a)}</figcaption></figure>' for n, a in w["gallery"])
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(w["gallery_title"])}</h2><div class="stack">{figs}</div></section>')
+    if w.get("improvements"):
+        parts.append(f'<section class="block block--media"><h2 class="block-title">UI/UXの改善</h2><div class="ba-list">{"".join(ba(x, base) for x in w["improvements"])}</div></section>')
     if w.get("extra"):
         e = w["extra"]
-        parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p><figure class="plate plate--detail">{img_tag(e["image"][0], e["image"][1], base)}</figure></section>')
+        media = grid(e["images"], base) if e.get("images") else f'<figure class="plate plate--detail">{img_tag(e["image"][0], e["image"][1], base)}</figure>'
+        parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
     for key in ("gallery_grid", "gallery2_grid"):
         if w.get(key):
             t = w[key.replace("_grid", "_title")]
