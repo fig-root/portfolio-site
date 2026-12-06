@@ -40,7 +40,7 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
         im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
         if crop:
             im = im.crop((0, 0, im.width, min(im.height, round(im.width * crop))))
-        max_w = 800 if (name.startswith("lp/") and not crop) else MAX_W
+        max_w = 800 if (name.startswith("lp/") and not crop) else 2400 if name.startswith("uiux/web3_ds_") else MAX_W
         if im.width > max_w:
             im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
@@ -52,15 +52,6 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
         _dims[key] = (im.width, im.height)
     w, h = _dims[key]
     return f"assets/img/{key}.webp", w, h
-
-
-# トップの右側に並べる作品（画像名, 代替テキスト, 作品ページ）
-INTRO_VISUAL = [
-    ("banner/ad_ai", "広告バナー「マンション売却はAIで査定する時代だ」", "ad-banner"),
-    ("banner/boxing_kv_square", "ボクシング選手のキービジュアル", "boxing-kv"),
-    ("banner/ad_100man", "広告バナー", "ad-banner"),
-    ("banner/boxing_kv_kimura", "ボクシング選手のキービジュアル", "boxing-kv"),
-]
 
 
 def img_tag(name: str, alt: str, base: str, cls: str = "", eager: bool = False, crop: float | None = None) -> str:
@@ -170,18 +161,12 @@ def build_index() -> str:
     nav = "".join(
         f'<a href="#works-{c["id"]}">{esc(c["label"])}</a>'
         for c in CATEGORIES if any(w["category"] == c["id"] for w in WORKS))
-    visual = "".join(
-        f'<a href="works/{slug}.html" class="intro-tile">{img_tag(n, alt, base)}</a>'
-        for n, alt, slug in INTRO_VISUAL)
     body = f"""<section class="intro">
-  <div class="intro-main">
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
     <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
     <div class="intro-text"><p>{esc(SITE['lead'])}</p>{intro}<p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
   </div>
-  </div>
-  <div class="intro-visual" aria-label="制作物の一部">{visual}</div>
 </section>
 <section id="works" class="works">
   <h2 class="section-title">Works<span>制作物</span></h2>
@@ -276,7 +261,12 @@ def build_work(i: int, w: dict) -> str:
         parts.append(f'<section class="block block--media"><h2 class="block-title">UI/UXの改善</h2><div class="ba-list">{"".join(ba(x, base) for x in w["improvements"])}</div></section>')
     if w.get("extra"):
         e = w["extra"]
-        media = (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
+        tabs = ""
+        if e.get("tabs"):
+            btns = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}">{esc(a)}</button>' for k, (n, a) in enumerate(e["tabs"]))
+            panels = "".join(f'<div class="tab-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if k == 0 else " hidden"}><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></div>' for k, (n, a) in enumerate(e["tabs"]))
+            tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{panels}<p class="tab-note">画像を押すと拡大できます</p></div>'
+        media = tabs + (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
     for key in ("gallery_grid", "gallery2_grid"):
         if w.get(key):

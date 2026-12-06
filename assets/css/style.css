@@ -95,18 +95,13 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .intro .intro-lead span, .intro .intro-text p:not(:first-child) { color: #cfe0d6; }
 .intro .text-link { color: var(--paper); text-decoration-color: #8fb3a2; }
 .intro .text-link:hover { text-decoration-color: var(--paper); }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
 .intro-name {
   font-family: var(--font-en); font-weight: 500;
   font-size: clamp(2.75rem, 6.2vw, 5.5rem);
   line-height: 0.95; letter-spacing: -0.03em;
   margin-left: -0.04em;
 }
-.intro-visual { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.intro-tile { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; box-shadow: 0 8px 24px rgba(10, 30, 22, .25); }
-.intro-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.intro-tile:hover img { transform: scale(1.04); }
-.intro-tile:nth-child(2), .intro-tile:nth-child(4) { transform: translateY(28px); }
+
 .intro-body {
   display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gutter);
   margin-top: clamp(40px, 6vw, 72px);
@@ -289,8 +284,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .zoom:hover img { transform: scale(1.04); }
 
 /* 改善事例（before / after） */
-.ba-list { display: grid; gap: 56px; }
-.ba-title { font-size: 1rem; font-weight: 700; margin: 0 0 16px; }
+.ba-list { display: grid; gap: 16px; }
+/* 見出しごとに背景色を交互に変えて、改善事例を1ブロックずつ区切る */
+.ba { padding: clamp(20px, 3vw, 36px); background: var(--plate); border-radius: 4px; }
+.ba:nth-child(even) { background: #e3ebee; }
+.ba-title { font-size: 1rem; font-weight: 700; margin: 0 0 20px; }
 .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .ba .zoom { aspect-ratio: auto; }
 .ba .zoom img { position: static; width: 100%; height: auto; filter: none; border: 1px solid var(--line); background: #fff; }
@@ -324,9 +322,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   :root { --side: 140px; }
 }
 @media (max-width: 720px) {
-  .intro { padding-top: 40px; grid-template-columns: 1fr; row-gap: 40px; }
-  .intro-visual { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .intro-tile:nth-child(2), .intro-tile:nth-child(4) { transform: none; }
+  .intro { padding-top: 40px; }
   .intro-body { grid-template-columns: 1fr; row-gap: 28px; }
   .works, .contact, .block, .work-head, .about-head { grid-template-columns: 1fr; }
   .work-info { position: static; margin-top: 32px; }
@@ -370,3 +366,19 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
 }
 /* 本文は最終行が1〜2文字だけにならないように整える */
 p, li, dd { text-wrap: pretty; }
+
+/* ---------- Tabs（作品内の資料を1枚ずつ大きく見せる） ---------- */
+.tab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab-list [role="tab"] {
+  font: inherit; font-size: var(--fs-small); letter-spacing: 0.06em; color: var(--sub);
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.tab-list [role="tab"]:hover { color: var(--ink); border-color: var(--ink); }
+.tab-list [role="tab"][aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab-list [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab-panel { background: var(--plate); padding: clamp(12px, 2vw, 24px); }
+.tab-panel .zoom { aspect-ratio: auto; padding: 0; }
+.tab-panel .zoom img { position: static; display: block; width: 100%; height: auto; filter: none; }
+.tab-panel .zoom:hover img { transform: none; }
+.tab-note { margin: 8px 0 0; font-size: .8125rem; color: var(--sub); }

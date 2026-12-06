@@ -141,8 +141,7 @@ WORKS = [
         "extra": {
             "title": "構成",
             "text": "基本デザイン、フォーム、ナビゲーション、複合パーツ、アクション、アニメーションの6分類で部品をまとめています。",
-            "image": ("uiux/web3_ds_overview", "デザインシステムの全体一覧"),
-            "images": [("uiux/web3_ds_color", "カラー定義"), ("uiux/web3_ds_typography", "タイポグラフィ定義"), ("uiux/web3_ds_shadow", "シャドウ定義"), ("uiux/web3_ds_animation", "ローディングのアニメーション")],
+            "tabs": [("uiux/web3_ds_overview", "全体一覧"), ("uiux/web3_ds_color", "カラー"), ("uiux/web3_ds_typography", "タイポグラフィ"), ("uiux/web3_ds_shadow", "シャドウ"), ("uiux/web3_ds_animation", "アニメーション")],
         },
     },
     {
