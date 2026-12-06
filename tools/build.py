@@ -120,7 +120,7 @@ def contact_block() -> str:
     return f"""<section id="contact" class="contact">
   <h2 class="section-title">Contact<span>お問い合わせ</span></h2>
   <div class="contact-body">
-    <p class="contact-lead">お仕事のご相談やカジュアル面談のご依頼は、メールでご連絡ください。</p>
+    <p class="contact-lead">お仕事のご相談は、メールでご連絡ください。</p>
     <p class="contact-mail"><a href="mailto:{esc(mail)}">{esc(mail)}</a></p>
   </div>
 </section>"""
