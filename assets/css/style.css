@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------
    Tokens
-   紙のような白地に緑みの墨色の文字。アクセントは常磐色を1色だけ、
-   ホバーの下線・現在地・フォーカスにのみ使う。作品は灰色の台紙（plate）に載せて見せる。
+   緑みの白地に墨色の文字。常磐色をトップの名前まわりの面とアクセントに使い、
+   作品は明るい緑みの台紙（plate）に載せて見せる。
 ------------------------------------------------------------ */
 :root {
-  --paper: #faf9f6;
-  --plate: #eeece6;
-  --ink: #333d29;
+  --paper: #f5f7f3;
+  --plate: #eaf0eb;
+  --ink: #24332b;
   --sub: #77756f;
-  --line: #dedad2;
+  --line: #d3ddd5;
   --accent: #2e5e4e;
 
   --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -86,7 +86,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- Top: intro ---------- */
 /* 英字の名前を大きく組み、それ以外は静かに。ページで一番強い要素はここだけ */
-.intro { padding: clamp(56px, 10vw, 136px) 0 clamp(72px, 10vw, 136px); }
+.intro { position: relative; padding: clamp(56px, 10vw, 136px) 0 clamp(72px, 10vw, 136px); color: var(--paper); }
+/* 名前まわりだけ常磐色の面を画面幅いっぱいに敷く */
+.intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); box-shadow: 0 0 0 100vmax var(--accent); clip-path: inset(0 -100vmax); }
+.intro .intro-lead span, .intro .intro-text p:not(:first-child) { color: #cfe0d6; }
+.intro .text-link { color: var(--paper); text-decoration-color: #8fb3a2; }
+.intro .text-link:hover { text-decoration-color: var(--paper); }
 .intro-name {
   font-family: var(--font-en); font-weight: 400;
   font-size: clamp(3.25rem, 11.5vw, 10.5rem);
@@ -112,23 +117,25 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   display: grid; grid-template-columns: var(--side) 1fr; column-gap: var(--gutter);
   padding: 80px 0 clamp(120px, 14vw, 180px); border-top: 1px solid var(--line);
 }
+.intro + .works { border-top: 0; }
 .works-group + .works-group { margin-top: 88px; }
 .group-title {
   display: flex; align-items: baseline; gap: 12px;
   font-family: var(--font-ja); font-size: 1rem; font-weight: 500; letter-spacing: 0.08em;
   margin-bottom: 24px;
 }
-.group-title span { font-family: var(--font-en); font-size: var(--fs-small); color: var(--sub); }
+.group-title span { font-family: var(--font-en); font-size: var(--fs-small); color: var(--accent); }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
 .card a { display: block; text-decoration: none; }
-/* 奇数件のカテゴリは1件目を横幅いっぱいにして、並びに1か所だけ変化をつける */
-.card:first-child:nth-last-child(2n+1) { grid-column: 1 / -1; }
-.card:first-child:nth-last-child(2n+1) .plate { aspect-ratio: 21 / 9; }
+/* 3件のカテゴリは横3列で同じ大きさに並べる */
+.cards--3 { grid-template-columns: repeat(3, 1fr); gap: 56px 24px; }
 .plate { display: grid; place-items: center; background: var(--plate); overflow: hidden; }
 .card .plate { position: relative; aspect-ratio: 3 / 2; }
 .card .plate img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(31,35,38,.14)); transition: transform .5s cubic-bezier(.2,.6,.2,1); }
 .card a:hover .plate img { transform: scale(1.03); }
+/* TOP画面を台紙いっぱいに、上端から見せる */
+.card .plate--fill img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; filter: none; }
 .card-title { display: block; margin-top: 14px; font-weight: 500; letter-spacing: 0.06em; }
 .card-meta { display: block; font-family: var(--font-en); font-size: var(--fs-small); color: var(--sub); }
 
@@ -166,14 +173,48 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .about-name span { display: block; font-size: var(--fs-small); color: var(--sub); letter-spacing: 0.08em; font-weight: 400; }
 .about-photo { grid-column: 3; grid-row: 1 / span 2; }
 .about-photo img { aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.85); }
-.principles { display: grid; gap: 28px; }
-.principles h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.08em; }
-.principles p { color: var(--sub); }
+/* About：線ではなく余白と面で区切る */
+.about .block { border-top: 0; padding: 56px 0; }
+.about .block + .block { padding-top: 24px; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; }
+.principles li { background: var(--plate); padding: 28px 24px 32px; }
+.principles h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.06em; line-height: 1.6; }
+.principles p { margin-top: 12px; color: var(--sub); font-size: var(--fs-small); line-height: 1.9; }
+
+.timeline { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 20px; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 1px; background: var(--ink); opacity: .35; }
+.timeline-item { position: relative; padding-top: 56px; }
+.timeline-item::before { content: ""; position: absolute; left: 0; top: 29px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); }
+.timeline-item--now::before { background: var(--accent); border-color: var(--accent); }
+.timeline-year { position: absolute; top: 0; left: 0; font-family: var(--font-en); font-size: 1.125rem; letter-spacing: 0.02em; }
+.timeline-item--now .timeline-year { color: var(--accent); }
+.timeline-item h3 { font-size: 0.9375rem; font-weight: 500; line-height: 1.6; }
+.timeline-item p { margin-top: 8px; color: var(--sub); font-size: var(--fs-small); line-height: 1.8; }
+
+.roles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.role { border: 1px solid var(--line); padding: 24px; }
+.role h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.06em; margin-bottom: 16px; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: var(--fs-small); padding: 4px 12px; border-radius: 999px; background: var(--plate); }
+.chips--quiet li { background: none; border: 1px solid var(--line); }
+
+.toolsets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+.toolset dt { font-size: var(--fs-small); color: var(--sub); letter-spacing: 0.08em; margin-bottom: 10px; }
+
+.licenses { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.licenses li { background: var(--plate); padding: 20px 24px; font-size: var(--fs-body); line-height: 1.7; }
+.licenses span { display: block; font-family: var(--font-en); color: var(--sub); font-size: var(--fs-small); margin-bottom: 4px; }
 
 /* Work detail: 左に作品、右に概要の表 */
+/* 作品ページ上部の戻るリンク。左向きの山形は線で描く */
+.back { margin: clamp(24px, 4vw, 40px) 0 clamp(24px, 3vw, 36px); font-size: var(--fs-small); }
+.back-link { display: inline-flex; align-items: center; gap: 10px; color: var(--sub); text-decoration: none; letter-spacing: 0.08em; transition: color .2s; }
+.back-link::before { content: ""; width: 7px; height: 7px; border-left: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); transition: transform .3s cubic-bezier(.2,.6,.2,1); }
+.back-link:hover { color: var(--accent); }
+.back-link:hover::before { transform: translateX(-3px) rotate(45deg); }
 .work-head {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 72px); align-items: start;
-  padding: clamp(40px, 6vw, 80px) 0 80px;
+  padding: 0 0 80px;
 }
 .work-info { position: sticky; top: 96px; }
 .work-cat { font-size: var(--fs-small); margin-bottom: 12px; }
@@ -264,6 +305,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .block > :not(.block-title) { grid-column: 1; }
   .about-photo { grid-column: 1; grid-row: auto; width: 160px; margin: 32px 0; }
   .about-head .page-title { margin-bottom: 8px; }
+  .principles, .roles, .licenses, .toolsets { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr; gap: 28px; padding-left: 28px; }
+  .timeline::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .timeline-item { padding-top: 0; }
+  .timeline-item::before { left: -28px; top: 6px; }
+  .timeline-year { position: static; display: block; margin-bottom: 4px; }
   .cards { grid-template-columns: 1fr; gap: 40px; }
   .rows--wide > div { grid-template-columns: 1fr; gap: 4px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }

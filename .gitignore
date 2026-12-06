@@ -2,3 +2,4 @@ assets/raw/
 .DS_Store
 assets/crops/
 __pycache__/
+dist/
