@@ -149,13 +149,13 @@ def build_index() -> str:
             continue
         cards = "\n".join(work_card(w, base) for w in items)
         groups.append(f"""<section class="works-group" id="works-{c['id']}" aria-labelledby="h-{c['id']}">
-  <h3 class="group-title" id="h-{c['id']}">{esc(c['label'])}<span>{len(items)}</span></h3>
+  <h3 class="group-title" id="h-{c['id']}">{esc(c['label'])}</h3>
   <ul class="cards{' cards--3' if len(items) == 3 else ''}">
 {cards}
   </ul>
 </section>""")
     nav = "".join(
-        f'<a href="#works-{c["id"]}">{esc(c["label"])}<span>{sum(1 for w in WORKS if w["category"] == c["id"])}</span></a>'
+        f'<a href="#works-{c["id"]}">{esc(c["label"])}</a>'
         for c in CATEGORIES if any(w["category"] == c["id"] for w in WORKS))
     body = f"""<section class="intro">
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
