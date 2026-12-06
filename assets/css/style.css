@@ -331,3 +331,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .js .plate img, .js .stack img { opacity: 1; filter: none; }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* 見出しは文節で折り返し、行の長さをそろえて1文字だけの行を作らない */
+h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+/* 本文は最終行が1〜2文字だけにならないように整える */
+p, li, dd { text-wrap: pretty; }
