@@ -279,7 +279,7 @@ WORKS = [
         "tags": "Goods | デザイン",
         "summary": "スポンサーをしているボクシング選手の応援Tシャツと、試合後のウェルカムボード。",
         "meta": [("担当", "デザイン"), ("期間", "2024.8 - 2025.9"), ("ツール", "Photoshop、Illustrator")],
-        "cover": "graphic/tshirt_owan",
+        "cover": "graphic/tshirt_higa",
         "sections": [
             ("課題", "会場で応援する社員や関係者が身につけるグッズと、選手を迎えるボードが必要でした。スポンサー企業の名前もきちんと伝わることが求められました。"),
             ("取り組み", "Tシャツは前面に企業ロゴ、背面に選手の写真と名前を配置し、会場で一体感が出るようにしました。ウェルカムボードは筆のタッチと金色の文字で、試合を終えた選手をねぎらう華やかさを出しています。"),
@@ -287,7 +287,7 @@ WORKS = [
         "results": ["応援する側の一体感をつくるグッズ", "企業名と選手の両方が印象に残るデザイン"],
         "reflection": "会社として応援する気持ちと選手の存在感を、どう両立させるかを考えた制作でした。",
         "gallery_title": "制作物",
-        "gallery_grid": [("graphic/tshirt_owan", "応援Tシャツ"), ("graphic/welcome_higa", "ウェルカムボード"), ("slides/goods_1", "応援Tシャツ"), ("slides/goods_3", "ウェルカムボード")],
+        "gallery_grid": [("graphic/tshirt_higa", "比嘉選手 応援Tシャツ（2025）"), ("graphic/tshirt_higa_2024", "比嘉選手 世界戦の応援Tシャツ（2024）"), ("graphic/welcome_higa", "比嘉選手 ウェルカムボード"), ("graphic/tshirt_owan", "大湾選手 応援Tシャツ")],
     },
     {
         "slug": "flyers",
