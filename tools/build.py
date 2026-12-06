@@ -50,6 +50,15 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
     return f"assets/img/{key}.webp", w, h
 
 
+# トップの右側に並べる作品（画像名, 代替テキスト, 作品ページ）
+INTRO_VISUAL = [
+    ("banner/ad_ai", "広告バナー「マンション売却はAIで査定する時代だ」", "ad-banner"),
+    ("banner/boxing_kv_square", "ボクシング選手のキービジュアル", "boxing-kv"),
+    ("banner/ad_100man", "広告バナー", "ad-banner"),
+    ("banner/boxing_kv_kimura", "ボクシング選手のキービジュアル", "boxing-kv"),
+]
+
+
 def img_tag(name: str, alt: str, base: str, cls: str = "", eager: bool = False, crop: float | None = None) -> str:
     path, w, h = image(name, crop)
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -157,12 +166,18 @@ def build_index() -> str:
     nav = "".join(
         f'<a href="#works-{c["id"]}">{esc(c["label"])}</a>'
         for c in CATEGORIES if any(w["category"] == c["id"] for w in WORKS))
+    visual = "".join(
+        f'<a href="works/{slug}.html" class="intro-tile">{img_tag(n, alt, base)}</a>'
+        for n, alt, slug in INTRO_VISUAL)
     body = f"""<section class="intro">
+  <div class="intro-main">
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
     <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
     <div class="intro-text"><p>{esc(SITE['lead'])}</p>{intro}<p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
   </div>
+  </div>
+  <div class="intro-visual" aria-label="制作物の一部">{visual}</div>
 </section>
 <section id="works" class="works">
   <h2 class="section-title">Works<span>制作物</span></h2>
