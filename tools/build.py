@@ -226,7 +226,7 @@ def build_work(i: int, w: dict) -> str:
         meta += f'<div><dt>URL</dt><dd><a href="{esc(w["url"])}" target="_blank" rel="noopener">{esc(label)}</a></dd></div>'
     sections = "".join(f'<section class="block"><h2 class="block-title">{esc(h)}</h2><p>{esc(t)}</p></section>' for h, t in w["sections"])
     results = "".join(f"<li>{esc(r)}</li>" for r in w["results"])
-    parts = [f"""<section class="block"><h2 class="block-title">成果</h2><ul class="results">{results}</ul></section>"""]
+    parts = [f"""<section class="block"><h2 class="block-title">成果</h2><ul class="results">{results}</ul></section>"""] if w["results"] else []
     if w.get("reflection"):
         parts.append(f'<section class="block"><h2 class="block-title">振り返り</h2><p>{esc(w["reflection"])}</p></section>')
     if w.get("gallery"):
@@ -254,7 +254,7 @@ def build_work(i: int, w: dict) -> str:
         path, iw, ih = image(w["lp"])
         hero = f'''<figure class="plate plate--hero plate--lp"><div class="lp-frame" tabindex="0" aria-label="LP全体（スクロールできます）"><img src="{base}{path}" alt="{esc(w['title'])} の全体" width="{iw}" height="{ih}" fetchpriority="high" decoding="async"></div><figcaption>枠の中をスクロールすると、LP全体を見られます</figcaption></figure>'''
     else:
-        hero = f'<figure class="plate plate--hero">{img_tag(w["cover"], w["title"], base, eager=True)}</figure>'
+        hero = f'<figure class="plate plate--hero">{img_tag(w["cover"], w["title"], base, eager=True, crop=w.get("cover_crop"))}</figure>'
     body = f"""<article class="work">
   <header class="work-head">
     {hero}
