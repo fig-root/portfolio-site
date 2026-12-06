@@ -173,11 +173,13 @@ def other_block(base: str) -> str:
 
 def build_about() -> str:
     base = ""
-    career = "".join(f"<div><dt>{esc(y)}</dt><dd>{esc(t)}</dd></div>" for y, t in ABOUT["career"])
+    chips = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{esc(y)}</span><h3>{esc(org)}</h3><p>{esc(t)}</p></li>' for y, org, t in ABOUT["career"])
+    career += '<li class="timeline-item timeline-item--now"><span class="timeline-year">Now</span><h3>デザイナー／ディレクター</h3><p>不動産の現場を知る立場から、Webとグラフィックの両方を担当</p></li>'
     principles = "".join(f"<li><h3>{esc(h)}</h3><p>{esc(t)}</p></li>" for h, t in ABOUT["principles"])
-    roles = "".join(f"<div><dt>{esc(h)}</dt><dd>{esc(t)}</dd></div>" for h, t in ABOUT["roles"])
-    tools = "".join(f"<div><dt>{esc(h)}</dt><dd>{esc(t)}</dd></div>" for h, t in ABOUT["tools"])
-    lic = "".join(f"<div><dt>{esc(y)}</dt><dd>{esc(t)}</dd></div>" for y, t in ABOUT["licenses"])
+    roles = "".join(f'<li class="role"><h3>{esc(h)}</h3><ul class="chips">{chips(xs)}</ul></li>' for h, xs in ABOUT["roles"])
+    tools = "".join(f'<div class="toolset"><dt>{esc(h)}</dt><dd><ul class="chips chips--quiet">{chips(xs)}</ul></dd></div>' for h, xs in ABOUT["tools"])
+    lic = "".join(f'<li><span>{esc(y)}</span>{esc(t)}</li>' for y, t in ABOUT["licenses"])
     intro = "".join(f"<p>{esc(p)}</p>" for p in SITE["intro"])
     photo = f'<figure class="about-photo">{img_tag(SITE["photo"], SITE["name_ja"], base, eager=True)}</figure>' if SITE.get("photo") else ""
     body = f"""<article class="about">
@@ -189,11 +191,11 @@ def build_about() -> str:
       {intro}
     </div>
   </header>
-  <section class="block"><h2 class="block-title">デザインで大切にしていること</h2><ol class="principles">{principles}</ol></section>
-  <section class="block"><h2 class="block-title">経歴</h2><dl class="rows">{career}</dl></section>
-  <section class="block"><h2 class="block-title">担当領域</h2><dl class="rows rows--wide">{roles}</dl></section>
-  <section class="block"><h2 class="block-title">ツール</h2><dl class="rows rows--wide">{tools}</dl></section>
-  <section class="block"><h2 class="block-title">資格</h2><dl class="rows">{lic}</dl></section>
+  <section class="block block--media"><h2 class="block-title">デザインで大切にしていること</h2><ul class="principles">{principles}</ul></section>
+  <section class="block block--media"><h2 class="block-title">経歴</h2><ol class="timeline">{career}</ol></section>
+  <section class="block block--media"><h2 class="block-title">担当領域</h2><ul class="roles">{roles}</ul></section>
+  <section class="block block--media"><h2 class="block-title">ツール</h2><dl class="toolsets">{tools}</dl></section>
+  <section class="block block--media"><h2 class="block-title">資格</h2><ul class="licenses">{lic}</ul></section>
 </article>"""
     return page("About", body, base, "about", "小池菜月の経歴、デザインで大切にしていること、担当領域、使用ツール、資格。")
 

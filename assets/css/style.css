@@ -166,9 +166,37 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .about-name span { display: block; font-size: var(--fs-small); color: var(--sub); letter-spacing: 0.08em; font-weight: 400; }
 .about-photo { grid-column: 3; grid-row: 1 / span 2; }
 .about-photo img { aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.85); }
-.principles { display: grid; gap: 28px; }
-.principles h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.08em; }
-.principles p { color: var(--sub); }
+/* About：線ではなく余白と面で区切る */
+.about .block { border-top: 0; padding: 56px 0; }
+.about .block + .block { padding-top: 24px; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; }
+.principles li { background: var(--plate); padding: 28px 24px 32px; }
+.principles h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.06em; line-height: 1.6; }
+.principles p { margin-top: 12px; color: var(--sub); font-size: var(--fs-small); line-height: 1.9; }
+
+.timeline { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 20px; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 1px; background: var(--ink); opacity: .35; }
+.timeline-item { position: relative; padding-top: 56px; }
+.timeline-item::before { content: ""; position: absolute; left: 0; top: 29px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); }
+.timeline-item--now::before { background: var(--accent); border-color: var(--accent); }
+.timeline-year { position: absolute; top: 0; left: 0; font-family: var(--font-en); font-size: 1.125rem; letter-spacing: 0.02em; }
+.timeline-item--now .timeline-year { color: var(--accent); }
+.timeline-item h3 { font-size: 0.9375rem; font-weight: 500; line-height: 1.6; }
+.timeline-item p { margin-top: 8px; color: var(--sub); font-size: var(--fs-small); line-height: 1.8; }
+
+.roles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.role { border: 1px solid var(--line); padding: 24px; }
+.role h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.06em; margin-bottom: 16px; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: var(--fs-small); padding: 4px 12px; border-radius: 999px; background: var(--plate); }
+.chips--quiet li { background: none; border: 1px solid var(--line); }
+
+.toolsets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+.toolset dt { font-size: var(--fs-small); color: var(--sub); letter-spacing: 0.08em; margin-bottom: 10px; }
+
+.licenses { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.licenses li { background: var(--plate); padding: 20px 24px; font-size: var(--fs-body); line-height: 1.7; }
+.licenses span { display: block; font-family: var(--font-en); color: var(--sub); font-size: var(--fs-small); margin-bottom: 4px; }
 
 /* Work detail: 左に作品、右に概要の表 */
 .work-head {
@@ -264,6 +292,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .block > :not(.block-title) { grid-column: 1; }
   .about-photo { grid-column: 1; grid-row: auto; width: 160px; margin: 32px 0; }
   .about-head .page-title { margin-bottom: 8px; }
+  .principles, .roles, .licenses, .toolsets { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr; gap: 28px; padding-left: 28px; }
+  .timeline::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .timeline-item { padding-top: 0; }
+  .timeline-item::before { left: -28px; top: 6px; }
+  .timeline-year { position: static; display: block; margin-bottom: 4px; }
   .cards { grid-template-columns: 1fr; gap: 40px; }
   .rows--wide > div { grid-template-columns: 1fr; gap: 4px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
