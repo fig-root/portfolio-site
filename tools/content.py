@@ -88,8 +88,6 @@ WORKS = [
              "before": "uiux/web2_signup_before", "before_notes": ["必須項目が視覚的に区別されておらず入力ミスが起きやすい"],
              "after": "uiux/web2_signup_after", "after_notes": ["必須項目をラベルで明示し入力ミスを防ぐUIに改善", "セクション分けと視覚的な整理で入力ストレスを軽減し離脱を防止"]},
         ],
-        "gallery_title": "スマートフォン表示",
-        "gallery_grid": [("uiux/web2_phone", "スマートフォンでのトップ画面")],
     },
     {
         "slug": "property-management",
