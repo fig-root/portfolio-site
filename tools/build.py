@@ -154,6 +154,9 @@ def build_index() -> str:
 {cards}
   </ul>
 </section>""")
+    nav = "".join(
+        f'<a href="#works-{c["id"]}">{esc(c["label"])}<span>{sum(1 for w in WORKS if w["category"] == c["id"])}</span></a>'
+        for c in CATEGORIES if any(w["category"] == c["id"] for w in WORKS))
     body = f"""<section class="intro">
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
@@ -164,6 +167,7 @@ def build_index() -> str:
 <section id="works" class="works">
   <h2 class="section-title">Works<span>制作物</span></h2>
   <div class="works-body">
+  <nav class="works-nav" aria-label="作品の分類">{nav}</nav>
 {''.join(groups)}
   </div>
 </section>

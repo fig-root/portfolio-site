@@ -121,6 +121,24 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   padding: 80px 0 clamp(120px, 14vw, 180px); border-top: 1px solid var(--line);
 }
 .intro + .works { border-top: 0; }
+/* 分類メニュー：Worksの上に置き、スクロール中もヘッダーの下に残る */
+.works-nav {
+  position: sticky; top: 84px; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: -8px 0 40px; padding: 8px 0;
+  background: var(--paper);
+}
+.works-nav a {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  padding: 8px 18px; border-radius: 999px;
+  background: var(--plate); color: var(--ink);
+  font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.06em; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.works-nav a span { font-family: var(--font-en); font-weight: 500; color: var(--accent); transition: color .2s; }
+.works-nav a:hover, .works-nav a[aria-current="true"] { background: var(--accent); color: var(--paper); }
+.works-nav a:hover span, .works-nav a[aria-current="true"] span { color: #cfe0d6; }
+.works-group { scroll-margin-top: 64px; }
 .works-group + .works-group { margin-top: 88px; }
 .group-title {
   display: flex; align-items: baseline; gap: 12px;
@@ -317,6 +335,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .timeline-item::before { left: -28px; top: 6px; }
   .timeline-year { position: static; display: block; margin-bottom: 4px; }
   .cards { grid-template-columns: 1fr; gap: 40px; }
+  .works-nav { top: 76px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+  .works-nav a { flex: none; }
   .rows--wide > div { grid-template-columns: 1fr; gap: 4px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .ba-pair { grid-template-columns: 1fr; gap: 20px; }

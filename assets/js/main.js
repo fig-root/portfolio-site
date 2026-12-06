@@ -27,3 +27,19 @@ if (lightbox) {
   lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
 }
+
+// Worksの分類メニュー：今見ている分類のボタンを塗る
+(() => {
+  const links = [...document.querySelectorAll(".works-nav a")];
+  if (!links.length) return;
+  const groups = links.map((a) => document.querySelector(a.getAttribute("href")));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    let current = -1;
+    groups.forEach((g, i) => { if (g.getBoundingClientRect().top <= 180) current = i; });
+    links.forEach((a, i) => (i === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
