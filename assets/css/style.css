@@ -236,6 +236,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .principle-art img { width: 100%; height: auto; }
 .principles h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.6; }
 .principles p { margin-top: 12px; color: var(--sub); font-size: var(--fs-small); line-height: 1.9; }
+.principles .principle-example { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink); }
+.principle-example span { display: block; margin-bottom: 4px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
 
 .timeline { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 20px; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 1px; background: var(--ink); opacity: .35; }
