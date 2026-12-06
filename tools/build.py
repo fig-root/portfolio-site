@@ -199,7 +199,7 @@ def build_about() -> str:
 
 
 def grid(items: list, base: str) -> str:
-    cls = "grid grid--2" if len(items) in (2, 4) else "grid"
+    cls = "grid grid--2" if len(items) in (2, 4) else "grid grid--4" if len(items) == 8 else "grid"
     cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></li>' for n, a in items)
     return f'<ul class="{cls}">{cells}</ul>'
 
@@ -213,7 +213,7 @@ def ba(x: dict, base: str) -> str:
         if not x.get(key):
             continue
         notes = "".join(f'<li><span aria-hidden="true">{mark}</span>{esc(n)}</li>' for n in x.get(f"{key}_notes", []))
-        sides += f'<figure class="ba-side ba-side--{key}"><button type="button" class="zoom" data-zoom>{img_tag(x[key], f"{x['title']}（{label}）", base)}</button><figcaption><ul class="ba-notes">{notes}</ul></figcaption></figure>'
+        sides += f'<figure class="ba-side ba-side--{key}"><p class="ba-label">{label}</p><button type="button" class="zoom" data-zoom>{img_tag(x[key], f"{x['title']}（{label}）", base)}</button><figcaption><ul class="ba-notes">{notes}</ul></figcaption></figure>'
     return f'<article class="ba"><h3 class="ba-title">{esc(x["title"])}</h3><div class="ba-pair">{sides}</div></article>'
 
 

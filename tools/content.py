@@ -43,8 +43,12 @@ WORKS = [
         ],
         "results": ["管理画面の統一で、4サイトへの一括反映を実現", "使いやすさと業務効率を両立", "コンポーネントとカラー定義の整備で、新規ページ追加時の設計判断の時間を短縮"],
         "improvements": [
-            {"title": "エリア選択の改善", "image": "web1_improve1"},
-            {"title": "お知らせ整理の改善", "image": "web1_improve2"},
+            {"title": "エリア選択の改善",
+             "before": "uiux/web1_area_before", "before_notes": ["どこがボタンかわかりづらい", "エリア選択から検索への導線がわかりにくい"],
+             "after": "uiux/web1_area_after", "after_notes": ["日本地図で視覚的に直感的な選択が可能に", "検索への導線をシンプルに整理"]},
+            {"title": "お知らせ整理の改善",
+             "before": "uiux/web1_news_before", "before_notes": ["お知らせと更新情報が混在していて見つけにくい"],
+             "after": "uiux/web1_news_after", "after_notes": ["お知らせと更新情報を別セクションに分類", "押下で詳細ページを確認できる"]},
             {"title": "検索条件の改善",
              "before": "uiux/web1_search_before", "before_notes": ["検索条件の項目が少なく絞り込みがしづらい"],
              "after": "uiux/web1_search_after", "after_notes": ["エリア・物件種別・価格など検索項目を大幅に拡充", "必要な条件で素早く絞り込めるUIを実現"]},
@@ -107,7 +111,7 @@ WORKS = [
              "before": "uiux/web3_form_before", "before_notes": ["入力フォームがわかりづらい"],
              "after": "uiux/web3_form_after", "after_notes": ["アンカーリンクで目的のセクションへすぐ移動できる", "見出しを追加しセクションが一目でわかる"]},
             {"title": "エラー表示の改善",
-             "before": "uiux/web3_error_before", "before_notes": ["エラーがどこで起きているかわかりづらい", "どの項目がエラーになっているか一覧で確認できない"],
+             "before": "uiux/web3_form_before", "before_notes": ["エラーがどこで起きているかわかりづらい", "どの項目がエラーになっているか一覧で確認できない"],
              "after": "uiux/web3_error_after", "after_notes": ["エラーの項目名を表示し、該当箇所へアンカーで移動可能", "エラーバナーを上部固定表示し、スクロール中も状況を把握できる"]},
         ],
         "extra": {
@@ -263,7 +267,7 @@ WORKS = [
         "gallery_title": "年賀状",
         "gallery_grid": [("graphic/nenga_2026", "年賀状 2026"), ("graphic/nenga_2025", "年賀状 2025")],
         "gallery2_title": "ポスティングチラシ",
-        "gallery2_grid": [("slides/flyer_1", "買取訴求チラシ（toC）"), ("slides/flyer_2", "購入訴求チラシ（toB 賃貸）"), ("slides/flyer_3", "購入訴求チラシ（toB 仲介）"), ("slides/flyer_4", "リフォーム訴求チラシ（toC）"), ("slides/flyer_5", "販売チラシ オープンハウス"), ("slides/flyer_6", "販売チラシ オープンハウス"), ("slides/flyer_7", "販売チラシ 内覧"), ("slides/flyer_8", "販売チラシ リフォーム済物件")],
+        "gallery2_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_1", "販売チラシ オープンハウス"), ("flyer/openhouse_2", "販売チラシ オープンハウス"), ("flyer/viewing", "販売チラシ 内覧"), ("flyer/reformed", "販売チラシ リフォーム済物件")],
     },
 ]
 

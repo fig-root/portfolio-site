@@ -207,6 +207,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .grid li { background: var(--plate); }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
 .grid--other { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .grid--other li { background: none; }
 .grid--other .zoom { background: var(--plate); }
@@ -220,7 +221,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .ba-title { font-size: 1rem; font-weight: 700; margin: 0 0 16px; }
 .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .ba .zoom { aspect-ratio: auto; }
-.ba .zoom img { position: static; width: 100%; height: auto; filter: none; }
+.ba .zoom img { position: static; width: 100%; height: auto; filter: none; border: 1px solid var(--line); background: #fff; }
+.ba-label { margin: 0 0 8px; font-family: "Instrument Sans", sans-serif; font-size: .8125rem; letter-spacing: .04em; color: var(--sub); }
+.ba-side--after .ba-label { color: var(--accent); }
 .ba .zoom:hover img { transform: none; }
 .ba--single .zoom { max-width: 760px; }
 .ba-notes { list-style: none; margin: 12px 0 0; padding: 0; font-size: .875rem; line-height: 1.7; color: var(--sub); }
