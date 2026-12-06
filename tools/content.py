@@ -263,7 +263,12 @@ WORKS = [
         "reflection": "ロゴそのものより、誰が使っても崩れないルールづくりの大切さを実感しました。",
         "extra": {
             "title": "ガイドライン",
-            "image": ("logo_work", "カラーとアイソレーションを定めたガイドライン"),
+            "images": [
+                ("graphic/ptl_guide_1", "ロゴコンセプト"),
+                ("graphic/ptl_guide_2", "アイソレーション"),
+                ("graphic/ptl_guide_3", "ロゴカラー"),
+                ("graphic/ptl_guide_4", "背景色／禁止事項"),
+            ],
             "text": "ロゴカラーの数値、周囲に確保する余白（アイソレーション）、背景色ごとの使い分けと禁止事項をまとめ、誰が使っても崩れない運用ルールにしました。",
         },
     },
@@ -274,7 +279,7 @@ WORKS = [
         "tags": "Goods | デザイン",
         "summary": "スポンサーをしているボクシング選手の応援Tシャツと、試合後のウェルカムボード。",
         "meta": [("担当", "デザイン"), ("期間", "2024.8 - 2025.9"), ("ツール", "Photoshop、Illustrator")],
-        "cover": "graphic/tshirt_owan",
+        "cover": "graphic/tshirt_higa",
         "sections": [
             ("課題", "会場で応援する社員や関係者が身につけるグッズと、選手を迎えるボードが必要でした。スポンサー企業の名前もきちんと伝わることが求められました。"),
             ("取り組み", "Tシャツは前面に企業ロゴ、背面に選手の写真と名前を配置し、会場で一体感が出るようにしました。ウェルカムボードは筆のタッチと金色の文字で、試合を終えた選手をねぎらう華やかさを出しています。"),
@@ -282,7 +287,7 @@ WORKS = [
         "results": ["応援する側の一体感をつくるグッズ", "企業名と選手の両方が印象に残るデザイン"],
         "reflection": "会社として応援する気持ちと選手の存在感を、どう両立させるかを考えた制作でした。",
         "gallery_title": "制作物",
-        "gallery_grid": [("graphic/tshirt_owan", "応援Tシャツ"), ("graphic/welcome_higa", "ウェルカムボード"), ("slides/goods_1", "応援Tシャツ"), ("slides/goods_3", "ウェルカムボード")],
+        "gallery_grid": [("graphic/tshirt_higa", "比嘉選手 応援Tシャツ（2025）"), ("graphic/tshirt_higa_2024", "比嘉選手 世界戦の応援Tシャツ（2024）"), ("graphic/welcome_higa", "比嘉選手 ウェルカムボード"), ("graphic/tshirt_owan", "大湾選手 応援Tシャツ")],
     },
     {
         "slug": "flyers",
@@ -291,7 +296,7 @@ WORKS = [
         "tags": "Print | デザイン",
         "summary": "ポスティングチラシ、物件チラシ、会社の年賀状など、紙媒体の制作。",
         "meta": [("担当", "デザイン"), ("期間", "2022.4 - 2025.12"), ("ツール", "Illustrator")],
-        "cover": "graphic/nenga_2026",
+        "cover": "flyer/buy_sapporo",
         "sections": [
             ("課題", "仲介業者向けの物件チラシや売却促進のポスティングで、広告らしさを抑えつつ法令上必要な情報も載せる、というバランスが求められました。"),
             ("取り組み", "企業カラーのグリーンとオレンジを軸に、親しみやすさと見やすさを両立。物件写真を大きく配置し、アイコンで訴求ポイントを整理しました。年賀状は干支のモチーフと企業のトーンを合わせ、毎年の顔になるよう仕上げています。"),
@@ -299,19 +304,15 @@ WORKS = [
         "results": ["法令遵守と読みやすさを両立したチラシ", "企業ブランドと新生活への期待感を視覚化"],
         "reflection": "法令で必要な情報を載せながら広告らしさを抑える、という紙ならではのバランス感覚が、今のWebの仕事にも生きています。",
         "gallery_title": "年賀状",
-        "gallery_grid": [("graphic/nenga_2026", "年賀状 2026"), ("graphic/nenga_2025", "年賀状 2025")],
+        "gallery_grid": [("graphic/nenga_2026", "年賀状 2026（グループ会社）"), ("graphic/nenga_2026_kaitry", "年賀状 2026（自社サービス）"), ("graphic/nenga_2025", "年賀状 2025（本社）")],
         "gallery2_title": "ポスティングチラシ",
-        "gallery2_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_1", "販売チラシ オープンハウス"), ("flyer/openhouse_2", "販売チラシ オープンハウス"), ("flyer/viewing", "販売チラシ 内覧"), ("flyer/reformed", "販売チラシ リフォーム済物件")],
+        "gallery2_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_1", "販売チラシ オープンハウス（toC）"), ("flyer/openhouse_2", "販売チラシ オープンハウス（toC）"), ("flyer/viewing", "販売チラシ 内覧（toC）"), ("flyer/reformed", "販売チラシ リフォーム済物件（toC）"), ("flyer/sumurie", "販売チラシ 住むりえ（toC）"), ("flyer/rent_property", "購入訴求チラシ（toB 賃貸）物件掲載版"), ("flyer/fax_okayama", "買取訴求FAX（toB 仲介）")],
     },
 ]
 
 # 詳細ページを持たない公開済みの制作物（物量を見せるため小さく並べる）。(画像名, 一言)
 # koさんがFigmaの「制作物」ページから書き出した画像を _src/img/other/ に置いて追加する。
 OTHER_WORKS: list[tuple[str, str]] = [
-    ("other/nenga_kaitry", "年賀状 KAITRY"),
-    ("other/sumurie", "物件チラシ「住むりえ」"),
-    ("other/fax_okayama", "不動産業者向けFAXチラシ"),
-    ("other/rent_flyer", "賃貸チラシ"),
 ]
 
 ABOUT = {
@@ -319,7 +320,7 @@ ABOUT = {
     "career": [
         ("2018", "京都芸術大学 空間演出デザイン学科", "町おこしプロジェクト、大量消費社会をテーマにした卒業制作"),
         ("2022", "中古マンション買取再販企業", "販売図面・チラシ・POPの制作、物件撮影、営業事務"),
-        ("2024", "不動産テック企業", "自社プロダクトのUI/UXデザイン、案件の進行管理"),
+        ("2024", "不動産テック企業に転籍", "自社プロダクトのUI/UXデザイン、案件の進行管理"),
     ],
     "principles": [
         ("使う人の視点に立つ", "ヒアリングと自己検証を重ね、見た目だけでなく使いやすさを優先したデザインを追求します。"),

@@ -44,10 +44,23 @@ def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
         if im.width > max_w:
             im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
-            im.save(dst, "WEBP", quality=80, method=6)
+            # チラシなど文字の多い印刷物は圧縮で文字がにじむので、ロスレスで保存する
+            if name.startswith(("flyer/", "graphic/nenga", "graphic/ptl_guide", "other/")):
+                im.save(dst, "WEBP", lossless=True, quality=100, method=6)
+            else:
+                im.save(dst, "WEBP", quality=80, method=6)
         _dims[key] = (im.width, im.height)
     w, h = _dims[key]
     return f"assets/img/{key}.webp", w, h
+
+
+# トップの右側に並べる作品（画像名, 代替テキスト, 作品ページ）
+INTRO_VISUAL = [
+    ("banner/ad_ai", "広告バナー「マンション売却はAIで査定する時代だ」", "ad-banner"),
+    ("banner/boxing_kv_square", "ボクシング選手のキービジュアル", "boxing-kv"),
+    ("banner/ad_100man", "広告バナー", "ad-banner"),
+    ("banner/boxing_kv_kimura", "ボクシング選手のキービジュアル", "boxing-kv"),
+]
 
 
 def img_tag(name: str, alt: str, base: str, cls: str = "", eager: bool = False, crop: float | None = None) -> str:
@@ -149,20 +162,26 @@ def build_index() -> str:
             continue
         cards = "\n".join(work_card(w, base) for w in items)
         groups.append(f"""<section class="works-group" id="works-{c['id']}" aria-labelledby="h-{c['id']}">
-  <h3 class="group-title" id="h-{c['id']}">{esc(c['label'])}<span>{len(items)}</span></h3>
+  <h3 class="group-title" id="h-{c['id']}">{esc(c['label'])}</h3>
   <ul class="cards{' cards--3' if len(items) == 3 else ''}">
 {cards}
   </ul>
 </section>""")
     nav = "".join(
-        f'<a href="#works-{c["id"]}">{esc(c["label"])}<span>{sum(1 for w in WORKS if w["category"] == c["id"])}</span></a>'
+        f'<a href="#works-{c["id"]}">{esc(c["label"])}</a>'
         for c in CATEGORIES if any(w["category"] == c["id"] for w in WORKS))
+    visual = "".join(
+        f'<a href="works/{slug}.html" class="intro-tile">{img_tag(n, alt, base)}</a>'
+        for n, alt, slug in INTRO_VISUAL)
     body = f"""<section class="intro">
+  <div class="intro-main">
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
     <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
     <div class="intro-text"><p>{esc(SITE['lead'])}</p>{intro}<p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
   </div>
+  </div>
+  <div class="intro-visual" aria-label="制作物の一部">{visual}</div>
 </section>
 <section id="works" class="works">
   <h2 class="section-title">Works<span>制作物</span></h2>
@@ -193,7 +212,9 @@ def build_about() -> str:
     chips = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     career = "".join(f'<li class="timeline-item"><span class="timeline-year">{esc(y)}</span><h3>{esc(org)}</h3><p>{esc(t)}</p></li>' for y, org, t in ABOUT["career"])
     career += '<li class="timeline-item timeline-item--now"><span class="timeline-year">Now</span><h3>デザイナー／ディレクター</h3><p>不動産の現場を知る立場から、Webとグラフィックの両方を担当</p></li>'
-    principles = "".join(f"<li><h3>{esc(h)}</h3><p>{esc(t)}</p></li>" for h, t in ABOUT["principles"])
+    principles = "".join(
+        f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{esc(h)}</h3><p>{esc(t)}</p></li>'
+        for i, (h, t) in enumerate(ABOUT["principles"], 1))
     roles = "".join(f'<li class="role"><h3>{esc(h)}</h3><ul class="chips">{chips(xs)}</ul></li>' for h, xs in ABOUT["roles"])
     tools = "".join(f'<div class="toolset"><dt>{esc(h)}</dt><dd><ul class="chips chips--quiet">{chips(xs)}</ul></dd></div>' for h, xs in ABOUT["tools"])
     lic = "".join(f'<li><span>{esc(y)}</span>{esc(t)}</li>' for y, t in ABOUT["licenses"])
@@ -219,7 +240,7 @@ def build_about() -> str:
 
 def grid(items: list, base: str) -> str:
     cls = "grid grid--2" if len(items) in (2, 4) else "grid grid--4" if len(items) == 8 else "grid"
-    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button></li>' for n, a in items)
+    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="grid-caption">{esc(a)}</p></li>' for n, a in items)
     return f'<ul class="{cls}">{cells}</ul>'
 
 
