@@ -197,6 +197,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .about .block + .block { padding-top: 24px; }
 .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; }
 .principles li { background: var(--plate); padding: 28px 24px 32px; }
+.principle-art { width: 160px; margin: 0 auto 20px; }
+.principle-art img { width: 100%; height: auto; }
 .principles h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.6; }
 .principles p { margin-top: 12px; color: var(--sub); font-size: var(--fs-small); line-height: 1.9; }
 
