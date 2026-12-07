@@ -547,3 +547,6 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
   .ia-reg::before { content: attr(data-label) "："; color: var(--sub); font-weight: 400; }
   .ia-points { grid-template-columns: 1fr; }
 }
+
+/* 経歴の在籍期間。年の横に小さく添える */
+.timeline-dur { margin-left: .75em; font-family: var(--font-ja); font-size: var(--fs-small); color: var(--sub); letter-spacing: .06em; vertical-align: .15em; }

@@ -245,10 +245,18 @@ def other_block(base: str) -> str:
 <dialog class="lightbox" aria-label="拡大表示"><button type="button" class="lightbox-close" aria-label="閉じる">閉じる</button><img alt=""></dialog>"""
 
 
+def _year(y: str) -> str:
+    """「2022.4 – 2024.5（2年2ヶ月）」の在籍期間だけを小さく添える。"""
+    if "（" in y:
+        d, dur = y.split("（", 1)
+        return f'{esc(d.strip())}<small class="timeline-dur">{esc(dur.rstrip("）"))}</small>'
+    return esc(y)
+
+
 def build_about() -> str:
     base = ""
     chips = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
-    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{esc(y)}</span><h3>{esc(org)}</h3><p>{esc(t)}</p></li>' for y, org, t in ABOUT["career"])
+    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{_year(y)}</span><h3>{esc(org)}</h3><p>{esc(t)}</p></li>' for y, org, t in ABOUT["career"])
     career += '<li class="timeline-item timeline-item--now"><span class="timeline-year">Now</span><h3>デザイナー／ディレクター</h3><p>不動産の現場を知る立場から、Webとグラフィックの両方を担当</p></li>'
     principles = "".join(
         f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{jp(h)}</h3><p>{esc(t)}</p><p class="principle-example"><span>実例</span>{esc(ex)}</p></li>'
