@@ -147,8 +147,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .group-title {
   display: flex; align-items: baseline; gap: 12px;
   font-family: var(--font-ja); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em;
-  margin-bottom: 24px; padding: 12px 16px;
-  background: var(--plate); border-left: 3px solid var(--accent); border-radius: 4px;
+  font-size: 1.125rem; margin-bottom: 28px; padding: 14px 20px;
+  background: #e7e3d9; border-left: 5px solid var(--accent); border-radius: 4px;
 }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
