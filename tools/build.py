@@ -323,6 +323,17 @@ def build_work(i: int, w: dict) -> str:
     parts = [f"""<section class="block"><h2 class="block-title">成果</h2><ul class="results">{results}</ul></section>"""] if w["results"] else []
     if w.get("reflection"):
         parts.append(f'<section class="block"><h2 class="block-title">振り返り</h2><p>{esc(w["reflection"])}</p></section>')
+    if w.get("ia"):
+        x = w["ia"]
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in x["head"])
+        trs = "".join(
+            f'<tr class="ia-row ia-row--{"free" if reg == "不要" else "member"}"><th scope="row" data-label="{esc(x["head"][0])}">{esc(goal)}</th>'
+            f'<td data-label="{esc(x["head"][1])}"><span class="ia-fn">{esc(fn)}</span><span class="ia-detail">{esc(detail)}</span></td>'
+            f'<td class="ia-reg" data-label="{esc(x["head"][2])}">{esc(reg)}</td></tr>'
+            for goal, fn, detail, reg in x["rows"])
+        pts = "".join(f'<div class="ia-point"><h4>{esc(t)}</h4><p>{esc(d)}</p></div>' for t, d in x["points"])
+        parts.append(f'<section class="block block--media"><h2 class="block-title">整理</h2><div class="ia"><h3 class="ia-title">{jp(x["title"])}</h3><p class="ia-lead">{esc(x["lead"])}</p><p class="ia-note">{esc(x["note"])}</p>'
+                     f'<table class="ia-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table><div class="ia-points">{pts}</div></div></section>')
     if w.get("gallery"):
         figs = "".join(f'<figure>{img_tag(n, a, base)}<figcaption>{esc(a)}</figcaption></figure>' for n, a in w["gallery"])
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(w["gallery_title"])}</h2><div class="stack">{figs}</div></section>')

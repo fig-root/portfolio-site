@@ -503,3 +503,31 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
 .about-next a:hover { background: var(--accent); color: var(--paper); }
 .about-next a:hover small { color: #cfe0d6; }
 @media (max-width: 720px) { .about-next { grid-template-columns: 1fr; } }
+
+/* 利用者の目的と入口の整理（仲介支援ツール）。登録が要る行だけ台紙色にして、区分の違いを面で見せる */
+.ia-title { font-size: 1.25rem; font-weight: 700; letter-spacing: .06em; margin: 0 0 12px; }
+.ia-lead { margin: 0; color: var(--sub); }
+.ia-note { margin: 4px 0 28px; font-size: var(--fs-small); color: var(--sub); }
+.ia-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.ia-table thead th { text-align: left; font-size: var(--fs-small); font-weight: 500; color: var(--sub); letter-spacing: .06em; padding: 0 16px 12px; border-bottom: 2px solid var(--ink); }
+.ia-table thead th:last-child, .ia-reg { text-align: center; width: 9em; }
+.ia-table tbody th, .ia-table td { text-align: left; font-weight: 400; padding: 18px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ia-table td.ia-reg { text-align: center; }
+.ia-row--member { background: var(--plate); }
+.ia-fn { display: block; }
+.ia-detail { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--sub); }
+.ia-row--member .ia-reg { color: var(--accent); font-weight: 700; }
+.ia-points { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.ia-point { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; }
+.ia-point h4 { font-size: .9375rem; font-weight: 700; margin: 0 0 6px; }
+.ia-point p { margin: 0; color: var(--sub); }
+@media (max-width: 720px) {
+  .ia-table thead { display: none; }
+  .ia-table, .ia-table tbody, .ia-table tr, .ia-table th, .ia-table td { display: block; width: auto; }
+  .ia-table tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .ia-table tbody th, .ia-table td { padding: 0; border: 0; text-align: left; }
+  .ia-table tbody th { font-weight: 700; margin-bottom: 6px; }
+  .ia-table td.ia-reg { margin-top: 8px; font-size: var(--fs-small); text-align: left; }
+  .ia-reg::before { content: attr(data-label) "："; color: var(--sub); font-weight: 400; }
+  .ia-points { grid-template-columns: 1fr; }
+}
