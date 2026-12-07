@@ -143,10 +143,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
    html の scroll-padding-top（96px）に足されるので、ここは差分の68px */
 .works-group { scroll-margin-top: 68px; }
 .works-group + .works-group { margin-top: 88px; }
+/* 分類名は台紙色の帯に左の緑線を入れ、セクションの区切りとして見せる */
 .group-title {
   display: flex; align-items: baseline; gap: 12px;
   font-family: var(--font-ja); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em;
-  margin-bottom: 24px;
+  margin-bottom: 24px; padding: 12px 16px;
+  background: var(--plate); border-left: 3px solid var(--accent); border-radius: 4px;
 }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
