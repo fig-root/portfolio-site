@@ -339,7 +339,7 @@ def build_work(i: int, w: dict) -> str:
             tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{nav}<div class="tab-stage">{panels}</div><p class="tab-note">左右にスワイプ、または「前へ／次へ」で切り替えられます。画像を押すと拡大できます</p></div>'
         media = tabs + (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
-    for key in ("gallery_grid", "gallery2_grid", "gallery3_grid"):
+    for key in ("gallery_grid", "gallery3_grid", "gallery2_grid"):  # 代表 → ほかの同種 → 別種（年賀状）の順
         if w.get(key):
             t = w[key.replace("_grid", "_title")]
             g = grid(w[key], base)
