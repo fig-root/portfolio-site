@@ -359,15 +359,31 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .ba-side--after .ba-notes span { color: var(--accent); }
 .ba-side--after .ba-notes { color: var(--ink); }
 
+/* ページ送り。前後の作品は台紙色のカード、一覧へは枠線のボタンにして、押せる場所だとわかるようにする */
 .pager {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   padding: 56px 0 96px; border-top: 1px solid var(--line);
 }
 .pager a { text-decoration: none; }
-.pager small { display: block; font-size: var(--fs-small); color: var(--sub); }
+.pager-prev, .pager-next {
+  position: relative; display: block; padding: 18px 48px 18px 20px; background: var(--plate); border: 1px solid var(--line); border-radius: 6px;
+  font-weight: 700; line-height: 1.6; transition: border-color .2s, background-color .2s;
+}
+.pager-prev { padding: 18px 20px 18px 48px; }
+.pager-prev::before, .pager-next::after {
+  content: ""; position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -5px;
+  border-top: 2px solid var(--accent); border-right: 2px solid var(--accent);
+}
+.pager-prev::before { left: 22px; transform: rotate(-135deg); }
+.pager-next::after { right: 22px; transform: rotate(45deg); }
+.pager small { display: block; margin-bottom: 2px; font-size: var(--fs-small); font-weight: 400; color: var(--sub); }
 .pager-next { text-align: right; }
-.pager-index { font-size: var(--fs-small); color: var(--sub); }
-.pager a:hover { color: var(--accent); }
+.pager-index {
+  display: inline-block; padding: 10px 22px; border: 1px solid var(--accent); border-radius: 999px;
+  font-size: var(--fs-small); font-weight: 700; color: var(--accent); white-space: nowrap; transition: background-color .2s, color .2s;
+}
+.pager-prev:hover, .pager-next:hover { border-color: var(--accent); background: #e2ebe5; color: var(--ink); }
+.pager-index:hover { background: var(--accent); color: var(--paper); }
 
 .lightbox { max-width: min(92vw, 1200px); max-height: 92vh; padding: 0; border: 0; background: transparent; }
 .lightbox::backdrop { background: rgba(31,35,38,.82); }
@@ -411,9 +427,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   .intro-body { margin-top: 24px; }
   .intro + .works { padding-top: 48px; }
   /* ページ送りは上下に並べ、長い作品名でも左右の高さがずれないようにする */
-  .pager { grid-template-columns: 1fr; gap: 20px; }
+  .pager { grid-template-columns: 1fr; gap: 12px; }
   .pager-next { text-align: left; }
-  .pager-index { grid-row: auto; text-align: center; padding-top: 8px; }
+  .pager-index { order: 3; justify-self: center; margin-top: 12px; }
   /* 項目表の下の空白と、二重の罫線をなくす */
   .work-head { padding-bottom: 8px; }
   .works-group + .works-group { margin-top: 64px; }
