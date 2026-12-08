@@ -292,16 +292,16 @@ WORKS = [
         "cover": "flyer/buy_sapporo",
         "sections": [
             ("課題", "仲介業者向けの物件チラシや売却促進のポスティングで、広告らしさを抑えつつ法令上必要な情報も載せる、というバランスが求められました。"),
-            ("取り組み", "企業カラーのグリーンとオレンジを軸に、親しみやすさと見やすさを両立。物件写真を大きく配置し、アイコンで訴求ポイントを整理しました。年賀状は干支のモチーフと企業のトーンを合わせ、毎年の顔になるよう仕上げています。"),
+            ("取り組み", "企業カラーのオレンジを軸に、親しみやすさと見やすさを両立。物件写真を大きく配置し、アイコンで訴求ポイントを整理しました。年賀状は干支のモチーフと企業のトーンを合わせ、毎年の顔になるよう仕上げています。"),
         ],
         "results": ["法令遵守と読みやすさを両立したチラシ", "企業ブランドと新生活への期待感を視覚化", "新規顧客向けチラシのレイアウトを見直し、問い合わせ数の増加につながった"],
         "reflection": "法令で必要な情報を載せながら広告らしさを抑える、という紙ならではのバランス感覚が、今のWebの仕事にも生きています。",
         "gallery_title": "ポスティングチラシ",
-        "gallery_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/openhouse_1", "販売チラシ オープンハウス（toC）"), ("flyer/sumurie", "販売チラシ 住むりえ（toC）")],
+        "gallery_grid": [("flyer/buy_sapporo", "買取訴求チラシ（toC）"), ("flyer/buy_tob", "購入訴求チラシ（toB 仲介）"), ("flyer/openhouse_1", "販売チラシ オープンハウス（toC）"), ("flyer/sumurie", "販売チラシ リフォーム済中古マンション（toC）")],
         "gallery2_title": "年賀状",
         "gallery2_grid": [("graphic/nenga_2026", "年賀状 2026（グループ会社）"), ("graphic/nenga_2026_kaitry", "年賀状 2026（自社サービス）"), ("graphic/nenga_2025", "年賀状 2025（本社）")],
         # 代表作以外は小さく並べて、物量だけ伝える
-        "gallery3_title": "ほかのチラシ",
+        "gallery3_title": "",
         "gallery3_grid": [("flyer/rent_tob", "購入訴求チラシ（toB 賃貸）"), ("flyer/reform", "リフォーム訴求チラシ（toC）"), ("flyer/openhouse_2", "販売チラシ オープンハウス（toC）"), ("flyer/viewing", "販売チラシ 内覧（toC）"), ("flyer/reformed", "販売チラシ リフォーム済物件（toC）"), ("flyer/rent_property", "購入訴求チラシ（toB 賃貸）物件掲載版"), ("flyer/fax_okayama", "買取訴求FAX（toB 仲介）")],
     },
 ]
