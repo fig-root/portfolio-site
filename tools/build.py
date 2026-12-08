@@ -70,6 +70,26 @@ def jpb(text: str) -> str:
             brk = True
         if not brk and text.startswith("こと", i) and i >= 1 and _kind(chars[i - 1]) == "hira":
             brk = True
+        # 「悩み|ありませんか」「親しみ|やすく」のように、漢字＋送りがなの後ろに長いひらがなが続くときはそこで区切る
+        if not brk and k == "hira" and i >= 2 and chars[i - 1] in "いりきしちみめえけせれ" \
+                and _kind(chars[i - 2]) == "kanji" and ch not in "まただてでなすにのはをがともへやみさくけ":
+            run = 0
+            while i + run < len(chars) and _kind(chars[i + run]) == "hira":
+                run += 1
+            if run >= 3:
+                brk = True
+        # 「ご相談」「お悩み」は接頭の「ご」「お」の前で区切り、後ろでは区切らない
+        if k == "kanji" and i >= 1 and chars[i - 1] in "ごお":
+            brk = False
+        if ch in "ごお" and i + 1 < len(chars) and _kind(chars[i + 1]) == "kanji" and prev == "hira":
+            brk = True
+        # 「問い合わせ」「寄り添う」のように、漢字の間に送りがな1文字が挟まる語は区切らない
+        if brk and k == "kanji" and i >= 2 and chars[i - 1] in "いりきしちみめえけせれ" \
+                and _kind(chars[i - 2]) == "kanji":
+            brk = False
+        # 「更新ミス」「広告バナー」のような漢字＋カタカナの語は区切らない
+        if brk and prev == "kanji" and k == "kata":
+            brk = False
         # 「AI査定」「PDF変換」のような英字＋漢字・カタカナの語は途中で区切らない
         if brk and prev == "latin" and k in ("kanji", "kata") and chars[i - 1].isascii() and chars[i - 1].isalpha():
             brk = False
