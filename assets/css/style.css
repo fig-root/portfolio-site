@@ -296,7 +296,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 /* スマホ画面（390×844）と同じ比率で見せる。画面が低いときは比率を保ったまま縮める */
 .lp-frame { width: min(390px, 100%, calc(86vh * 390 / 844)); aspect-ratio: 390 / 844; height: auto; margin: 0 auto; overflow-y: auto; background: #fff; box-shadow: 0 1px 3px rgba(31,35,38,.12); overscroll-behavior: contain; }
 .lp-frame img { width: 100%; max-height: none; box-shadow: none; }
-.plate--lp figcaption { margin-top: 16px; text-align: center; font-size: var(--fs-small); color: var(--sub); }
+.plate--lp figcaption { margin-top: 16px; text-align: center; text-align-last: center; font-size: var(--fs-small); color: var(--sub); }
 .plate--detail { padding: clamp(20px, 4vw, 56px); margin: 0 0 16px; }
 .plate--detail .zoom { aspect-ratio: auto; }
 .plate--detail .zoom img { position: static; width: auto; max-width: 100%; height: auto; max-height: 640px; margin: 0 auto; display: block; }
@@ -456,14 +456,16 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-/* 本文も文節の切れ目で折り返す。HTML側で文節の切れ目に <wbr> を入れてあり、どのブラウザでも同じ位置で折り返すよう auto-phrase は使わない。段落の幅はそのまま使う（balance はかけない） */
+/* 本文（段落・箇条書き・表・キャプション）は文字ブロックの幅いっぱいに組み、両端をそろえて四角く見せる（最終行は左揃え）。
+   文節で折り返すのは見出しなど短い文字だけにする */
 main p, main li, main dd, main td, main figcaption {
-  word-break: keep-all;
+  word-break: normal;
   overflow-wrap: anywhere;
+  text-align: justify;
+  text-align-last: left;
 }
-/* 長い段落は文節で折ると右側がでこぼこになりブロックの形が崩れるため、通常の折り返し＋両端揃えで四角く組む（最終行は左揃え）。
-   文節での改行は、見出し・箇条書き・表・キャプションなど短い文に使う */
-main .block > p, main .about-intro p { word-break: normal; text-align: justify; text-align-last: left; }
+/* 箇条書きの中の見出しには両端揃えを引き継がない（文節で折った短い見出しが間延びしないように） */
+main li h3, main li h4, main li .card-title { text-align: left; text-align-last: auto; }
 /* 本文は最終行が1〜2文字だけにならないように整える（PCのみ。スマホでは行が短く切れて右側が大きく空くため、幅いっぱいに組む） */
 @media (min-width: 721px) {
   p, li, dd { text-wrap: pretty; }
@@ -536,7 +538,7 @@ main .block > p, main .about-intro p { word-break: normal; text-align: justify; 
 .ia-table thead th { text-align: left; font-size: var(--fs-small); font-weight: 500; color: var(--sub); letter-spacing: .06em; padding: 0 16px 12px; border-bottom: 2px solid var(--ink); }
 .ia-table thead th:last-child, .ia-reg { text-align: center; width: 9em; }
 .ia-table tbody th, .ia-table td { text-align: left; font-weight: 400; padding: 18px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.ia-table td.ia-reg { text-align: center; }
+.ia-table td.ia-reg { text-align: center; text-align-last: center; }
 .ia-row--member { background: var(--plate); }
 .ia-fn { display: block; }
 .ia-detail { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--sub); }
@@ -554,7 +556,7 @@ main .block > p, main .about-intro p { word-break: normal; text-align: justify; 
   .ia-table .ia-row--member { background: var(--plate); border-color: #d8d2c4; }
   .ia-table tbody th, .ia-table td { padding: 0; border: 0; text-align: left; }
   .ia-table tbody th { font-weight: 700; margin-bottom: 6px; }
-  .ia-table td.ia-reg { margin-top: 8px; font-size: var(--fs-small); text-align: left; }
+  .ia-table td.ia-reg { margin-top: 8px; font-size: var(--fs-small); text-align: left; text-align-last: left; }
   .ia-reg::before { content: attr(data-label) "："; color: var(--sub); font-weight: 400; }
   .ia-points { grid-template-columns: 1fr; }
 }
