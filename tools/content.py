@@ -60,7 +60,7 @@ WORKS = [
              "before": "uiux/web1_search_before", "before_notes": ["検索条件の項目が少なく絞り込みがしづらい"],
              "after": "uiux/web1_search_after", "after_notes": ["エリア・物件種別・価格など検索項目を大幅に拡充", "必要な条件で素早く絞り込めるUIを実現"]},
             {"title": "登録情報反映の改善",
-             "before": "uiux/web1_list_before", "before_notes": ["Excelで更新しPDF変換→アップロードの手順が手間", "絞り込み機能がなく不要な情報も混ざる", "各支店で同時に編集できず不便で、ミスも起きやすい"],
+             "before": "uiux/web1_list_before", "before_notes": ["Excelで更新しPDF変換→アップロードの手順が手間", "絞り込み機能がなく不要な情報も混ざる", "複数の支店で同時に編集できず、更新ミスも起きやすい"],
              "after": "uiux/web1_list_after", "after_notes": ["システム登録情報を自動で一覧化、リアルタイムで情報を反映", "ステータス・エリアなどで絞り込める機能を追加"]},
         ],
         "extra": {
