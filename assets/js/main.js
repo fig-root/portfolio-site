@@ -124,3 +124,11 @@ document.querySelectorAll('.contact-form').forEach((form) => {
     } finally { button.disabled = false; }
   });
 });
+
+/* 経歴：在籍中の会社に「◯年目」を今日の日付で表示する（ビルド時の値が古くならないように） */
+document.querySelectorAll('.timeline-dur[data-since]').forEach((el) => {
+  const [y, m] = el.dataset.since.split('-').map(Number);
+  const now = new Date();
+  const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1) - m;
+  if (months >= 0) el.textContent = `${Math.floor(months / 12) + 1}年目`;
+});

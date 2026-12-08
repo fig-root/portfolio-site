@@ -8,6 +8,8 @@
 from __future__ import annotations
 
 import html
+import datetime
+import re
 import sys
 from pathlib import Path
 
@@ -42,6 +44,40 @@ def _kind(ch: str) -> str:
     if ch.isspace():
         return "space"
     return "latin"
+
+
+_PARTICLES = set("はがをにでともへや")
+
+
+def jpb(text: str) -> str:
+    """本文用。見出しと同じ区切りに加えて、名詞のすぐ後の助詞（「数を」「入口が」など）の後ろでも区切れるようにする。
+    「大変でした」「できる」のように助詞ではない「で」「と」は区切らない。"""
+    out, prev, chars = [], None, list(text)
+    for i, ch in enumerate(chars):
+        k = _kind(ch)
+        brk = prev and k != prev and prev not in ("open", "space") and k not in ("close", "space") \
+            and k != "hira" and not (prev == "latin" and k == "latin") \
+            and not (prev == "latin" and chars[i - 1].isdigit())
+        if not brk and k == "hira" and i >= 2 and chars[i - 1] in _PARTICLES \
+                and _kind(chars[i - 2]) in ("kanji", "kata", "latin") \
+                and not (chars[i - 1] in "でと" and ch in "しすきあ") and ch not in "もはのにで":
+            brk = True
+        if not brk and i >= 1 and chars[i - 1] in "、。" and k not in ("close", "space"):
+            brk = True
+        # 「知って|もらい」「まとまって|いた」のように、て形の後ろ（「ても」「ては」以外）と「こと」の前でも区切る
+        if not brk and k == "hira" and i >= 2 and chars[i - 1] == "て" and _kind(chars[i - 2]) == "hira" \
+                and ch not in "もはにのる":
+            brk = True
+        if not brk and text.startswith("こと", i) and i >= 1 and _kind(chars[i - 1]) == "hira":
+            brk = True
+        # 「AI査定」「PDF変換」のような英字＋漢字・カタカナの語は途中で区切らない
+        if brk and prev == "latin" and k in ("kanji", "kata") and chars[i - 1].isascii() and chars[i - 1].isalpha():
+            brk = False
+        if brk:
+            out.append("<wbr>")
+        out.append(html.escape(ch, quote=True))
+        prev = k
+    return "".join(out)
 
 
 def jp(text: str) -> str:
@@ -218,7 +254,7 @@ def build_index() -> str:
   <h1 class="intro-name">{esc(SITE['name_en'])}</h1>
   <div class="intro-body">
     <p class="intro-lead">{esc(SITE['name_ja'])}<span>{esc(SITE['role'])}</span></p>
-    <div class="intro-text"><p>{jp(SITE['lead'])}</p><p>{esc(SITE['top_intro'])}</p><p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
+    <div class="intro-text"><p>{jp(SITE['lead'])}</p><p>{jpb(SITE['top_intro'])}</p><p><a class="text-link" href="about.html">経歴と考え方を見る</a></p></div>
   </div>
 </section>
 <section id="works" class="works">
@@ -237,7 +273,7 @@ def other_block(base: str) -> str:
     """Other Works：詳細ページを持たない制作物。小さめのグリッドに一言を添え、クリックで拡大する。"""
     if not OTHER_WORKS:
         return ""
-    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="other-caption">{esc(a)}</p></li>' for n, a in OTHER_WORKS)
+    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="other-caption">{jpb(a)}</p></li>' for n, a in OTHER_WORKS)
     return f"""<section id="other-works" class="works works--other">
   <h2 class="section-title">Other Works<span>その他の制作物</span></h2>
   <div class="works-body"><ul class="grid grid--other">{cells}</ul></div>
@@ -250,21 +286,28 @@ def _year(y: str) -> str:
     if "（" in y:
         d, dur = y.split("（", 1)
         return f'{esc(d.strip())}<small class="timeline-dur">{esc(dur.rstrip("）"))}</small>'
+    m = re.match(r"(\d{4})\.(\d{1,2}) – 現在$", y)
+    if m:
+        # 在籍中は「◯年目」を添える。ビルド時に計算し、表示時にも main.js が今日の日付で更新する
+        sy, sm = int(m[1]), int(m[2])
+        today = datetime.date.today()
+        nth = ((today.year - sy) * 12 + today.month - sm) // 12 + 1
+        return f'{esc(y)}<small class="timeline-dur" data-since="{sy}-{sm}">{nth}年目</small>'
     return esc(y)
 
 
 def build_about() -> str:
     base = ""
     chips = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
-    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{_year(y)}</span><h3>{esc(org)}</h3><p>{esc(t)}</p></li>' for y, org, t in ABOUT["career"])
+    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{_year(y)}</span><h3>{esc(org)}</h3><p>{jpb(t)}</p></li>' for y, org, t in ABOUT["career"])
     career += '<li class="timeline-item timeline-item--now"><span class="timeline-year">Now</span><h3>デザイナー／ディレクター</h3><p>不動産の現場を知る立場から、Webとグラフィックの両方を担当</p></li>'
     principles = "".join(
-        f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{jp(h)}</h3><p>{esc(t)}</p><p class="principle-example"><span>実例</span>{esc(ex)}</p></li>'
+        f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{jp(h)}</h3><p>{jpb(t)}</p><p class="principle-example"><span>実例</span>{jpb(ex)}</p></li>'
         for i, (h, t, ex) in enumerate(ABOUT["principles"], 1))
     roles = "".join(f'<li class="role"><h3>{esc(h)}</h3><ul class="chips">{chips(xs)}</ul></li>' for h, xs in ABOUT["roles"])
     tools = "".join(f'<div class="toolset"><dt>{esc(h)}</dt><dd><ul class="chips chips--quiet">{chips(xs)}</ul></dd></div>' for h, xs in ABOUT["tools"])
     lic = "".join(f'<li>{f"<span>{esc(y)}</span>" if y else ""}{esc(t)}</li>' for y, t in ABOUT["licenses"])
-    intro = "".join(f"<p>{esc(p)}</p>" for p in SITE["intro"])
+    intro = "".join(f"<p>{jpb(p)}</p>" for p in SITE["intro"])
     photo = f'<figure class="about-photo">{img_tag(SITE["photo"], SITE["name_ja"], base, eager=True)}</figure>' if SITE.get("photo") else ""
     body = f"""<article class="about">
   <header class="about-head">
@@ -295,7 +338,7 @@ def grid(items: list, base: str) -> str:
     ratios = [image(n)[1] / image(n)[2] for n, _ in items]
     if min(ratios) >= 1.3:
         cls += " grid--wide"
-    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="grid-caption">{esc(a)}</p></li>' for n, a in items)
+    cells = "".join(f'<li><button type="button" class="zoom" data-zoom>{img_tag(n, a, base)}</button><p class="grid-caption">{jpb(a)}</p></li>' for n, a in items)
     return f'<ul class="{cls}">{cells}</ul>'
 
 
@@ -307,7 +350,7 @@ def ba(x: dict, base: str) -> str:
     for key, label, mark in (("before", "Before", "✕"), ("after", "After", "✓")):
         if not x.get(key):
             continue
-        notes = "".join(f'<li><span aria-hidden="true">{mark}</span>{esc(n)}</li>' for n in x.get(f"{key}_notes", []))
+        notes = "".join(f'<li><span aria-hidden="true">{mark}</span>{jpb(n)}</li>' for n in x.get(f"{key}_notes", []))
         sides += f'<figure class="ba-side ba-side--{key}"><p class="ba-label">{label}</p><button type="button" class="zoom" data-zoom>{img_tag(x[key], f"{x['title']}（{label}）", base)}</button><figcaption><ul class="ba-notes">{notes}</ul></figcaption></figure>'
     return f'<article class="ba"><h3 class="ba-title">{jp(x["title"])}</h3><div class="ba-pair">{sides}</div></article>'
 
@@ -315,35 +358,35 @@ def ba(x: dict, base: str) -> str:
 def build_work(i: int, w: dict) -> str:
     base = "../"
     cat = next(c for c in CATEGORIES if c["id"] == w["category"])
-    meta = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in w["meta"])
+    meta = "".join(f"<div><dt>{esc(k)}</dt><dd>{jpb(v)}</dd></div>" for k, v in w["meta"])
     if w.get("url"):
         label = w["url"].split("//", 1)[-1].rstrip("/")
         meta += f'<div><dt>URL</dt><dd><a href="{esc(w["url"])}" target="_blank" rel="noopener">{esc(label)}</a></dd></div>'
-    sections = "".join(f'<section class="block"><h2 class="block-title">{esc(h)}</h2><p>{esc(t)}</p></section>' for h, t in w["sections"])
+    sections = "".join(f'<section class="block"><h2 class="block-title">{esc(h)}</h2><p>{jpb(t)}</p></section>' for h, t in w["sections"])
     if w.get("compare"):
         c = w["compare"]
         cols = ""
         for label, vals in c["cols"]:
-            rows = "".join(f"<div><dt>{esc(r)}</dt><dd>{esc(v)}</dd></div>" for r, v in zip(c["rows"], vals))
+            rows = "".join(f"<div><dt>{esc(r)}</dt><dd>{jpb(v)}</dd></div>" for r, v in zip(c["rows"], vals))
             cols += f'<article class="compare-col"><h3>{esc(label)}</h3><dl>{rows}</dl></article>'
         sections += f'<section class="block block--media"><h2 class="block-title">{esc(c["title"])}</h2><div class="compare">{cols}</div></section>'
-    results = "".join(f"<li>{esc(r)}</li>" for r in w["results"])
+    results = "".join(f"<li>{jpb(r)}</li>" for r in w["results"])
     parts = [f"""<section class="block"><h2 class="block-title">成果</h2><ul class="results">{results}</ul></section>"""] if w["results"] else []
     if w.get("reflection"):
-        parts.append(f'<section class="block"><h2 class="block-title">振り返り</h2><p>{esc(w["reflection"])}</p></section>')
+        parts.append(f'<section class="block"><h2 class="block-title">振り返り</h2><p>{jpb(w["reflection"])}</p></section>')
     if w.get("ia"):
         x = w["ia"]
         th = "".join(f'<th scope="col">{esc(h)}</th>' for h in x["head"])
         trs = "".join(
             f'<tr class="ia-row ia-row--{"free" if reg == "不要" else "member"}"><th scope="row" data-label="{esc(x["head"][0])}">{esc(goal)}</th>'
-            f'<td data-label="{esc(x["head"][1])}"><span class="ia-fn">{esc(fn)}</span><span class="ia-detail">{esc(detail)}</span></td>'
+            f'<td data-label="{esc(x["head"][1])}"><span class="ia-fn">{jpb(fn)}</span><span class="ia-detail">{jpb(detail)}</span></td>'
             f'<td class="ia-reg" data-label="{esc(x["head"][2])}">{esc(reg)}</td></tr>'
             for goal, fn, detail, reg in x["rows"])
-        pts = "".join(f'<div class="ia-point"><h4>{esc(t)}</h4><p>{esc(d)}</p></div>' for t, d in x["points"])
-        parts.append(f'<section class="block block--media"><h2 class="block-title">整理</h2><div class="ia"><h3 class="ia-title">{jp(x["title"])}</h3><p class="ia-lead">{esc(x["lead"])}</p><p class="ia-note">{esc(x["note"])}</p>'
+        pts = "".join(f'<div class="ia-point"><h4>{esc(t)}</h4><p>{jpb(d)}</p></div>' for t, d in x["points"])
+        parts.append(f'<section class="block block--media"><h2 class="block-title">整理</h2><div class="ia"><h3 class="ia-title">{jp(x["title"])}</h3><p class="ia-lead">{jpb(x["lead"])}</p><p class="ia-note">{jpb(x["note"])}</p>'
                      f'<table class="ia-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table><div class="ia-points">{pts}</div></div></section>')
     if w.get("gallery"):
-        figs = "".join(f'<figure>{img_tag(n, a, base)}<figcaption>{esc(a)}</figcaption></figure>' for n, a in w["gallery"])
+        figs = "".join(f'<figure>{img_tag(n, a, base)}<figcaption>{jpb(a)}</figcaption></figure>' for n, a in w["gallery"])
         parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(w["gallery_title"])}</h2><div class="stack">{figs}</div></section>')
     if w.get("improvements"):
         parts.append(f'<section class="block block--media"><h2 class="block-title">UI/UXの改善</h2><div class="ba-list">{"".join(ba(x, base) for x in w["improvements"])}</div></section>')
@@ -357,7 +400,7 @@ def build_work(i: int, w: dict) -> str:
             nav = f'<div class="tab-step"><button type="button" class="tab-prev" aria-label="前の画像">前へ</button><span class="tab-count" aria-live="polite">1 / {n_tabs}</span><button type="button" class="tab-next" aria-label="次の画像">次へ</button></div>'
             tabs = f'<div class="tabs"><div class="tab-list" role="tablist" aria-label="{esc(e["title"])}">{btns}</div>{nav}<div class="tab-stage">{panels}</div><p class="tab-note">左右にスワイプ、または「前へ／次へ」で切り替えられます。画像を押すと拡大できます</p></div>'
         media = tabs + (f'<figure class="plate plate--detail"><button type="button" class="zoom" data-zoom>{img_tag(e["image"][0], e["image"][1], base)}</button></figure>' if e.get("image") else "") + (grid(e["images"], base) if e.get("images") else "")
-        parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{esc(e["text"])}</p>{media}</section>')
+        parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(e["title"])}</h2><p>{jpb(e["text"])}</p>{media}</section>')
     for key in ("gallery_grid", "gallery3_grid", "gallery2_grid"):  # 代表 → ほかの同種 → 別種（年賀状）の順
         if w.get(key):
             t = w[key.replace("_grid", "_title")]
@@ -399,7 +442,7 @@ def build_work(i: int, w: dict) -> str:
     <div class="work-info">
       <p class="work-cat"><a href="../index.html#works-{cat['id']}">{esc(cat['label'])}</a></p>
       <h1 class="page-title">{jp(w['title'])}</h1>
-      <p class="work-summary">{esc(w['summary'])}</p>
+      <p class="work-summary">{jpb(w['summary'])}</p>
       <dl class="work-meta">{meta}</dl>
     </div>
   </header>

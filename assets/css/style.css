@@ -456,6 +456,16 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+/* 本文も文節の切れ目で折り返す。HTML側で文節の切れ目に <wbr> を入れてあり、段落の幅はそのまま使う（balance はかけない） */
+main p, main li, main dd, main td, main figcaption {
+  word-break: keep-all;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+/* スマホでは1行が短く、長い段落を文節で折ると右側が大きく空いて幅がそろわないため、長い段落だけは通常の折り返しに戻す */
+@media (max-width: 720px) {
+  main .block > p, main .about-intro p { word-break: normal; }
+}
 /* 本文は最終行が1〜2文字だけにならないように整える（PCのみ。スマホでは行が短く切れて右側が大きく空くため、幅いっぱいに組む） */
 @media (min-width: 721px) {
   p, li, dd { text-wrap: pretty; }
@@ -540,7 +550,10 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
 @media (max-width: 720px) {
   .ia-table thead { display: none; }
   .ia-table, .ia-table tbody, .ia-table tr, .ia-table th, .ia-table td { display: block; width: auto; }
-  .ia-table tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  /* スマホでは1行ずつ枠付きのカードにして、背景色の違いが区切りとして読めるようにする */
+  .ia-table tbody { display: grid; gap: 10px; }
+  .ia-table tr { padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .ia-table .ia-row--member { background: var(--plate); border-color: #d8d2c4; }
   .ia-table tbody th, .ia-table td { padding: 0; border: 0; text-align: left; }
   .ia-table tbody th { font-weight: 700; margin-bottom: 6px; }
   .ia-table td.ia-reg { margin-top: 8px; font-size: var(--fs-small); text-align: left; }
