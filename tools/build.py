@@ -364,6 +364,9 @@ def build_work(i: int, w: dict) -> str:
             g = grid(w[key], base)
             if key == "gallery3_grid":
                 g = g.replace('<ul class="grid', '<ul class="grid grid--other', 1)
+            if not t:  # 見出しなし＝直前の同じ種類の制作物の続きとして、同じブロックの下に小さく並べる
+                parts[-1] = parts[-1].replace("</section>", f"{g}</section>")
+                continue
             parts.append(f'<section class="block block--media"><h2 class="block-title">{esc(t)}</h2>{g}</section>')
 
     prev_w, next_w = WORKS[i - 1] if i > 0 else None, WORKS[i + 1] if i + 1 < len(WORKS) else None

@@ -550,3 +550,6 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
 
 /* 経歴の在籍期間。年の横に小さく添える */
 .timeline-dur { margin-left: .75em; font-family: var(--font-ja); font-size: var(--fs-small); color: var(--sub); letter-spacing: .06em; vertical-align: .15em; }
+
+/* 代表のチラシの下に続く小さなグリッド */
+.grid + .grid--other { margin-top: 40px; }
