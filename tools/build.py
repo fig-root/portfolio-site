@@ -100,7 +100,11 @@ def jpb(text: str) -> str:
             brk = False
         # 「AI査定」「PDF変換」のような英字＋漢字・カタカナの語は途中で区切らない
         if brk and prev == "latin" and k in ("kanji", "kata") and chars[i - 1].isascii() and chars[i - 1].isalpha():
-            brk = False
+            j = i - 1
+            while j > 0 and _kind(chars[j - 1]) == "latin":
+                j -= 1
+            # 「UI/UX|デザイン」のようにスラッシュを含む英字のまとまりの後ろは区切ってよい
+            brk = "/" in text[j:i]
         if brk and i not in keep:
             out.append("<wbr>")
         out.append(html.escape(ch, quote=True))
