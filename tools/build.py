@@ -8,6 +8,8 @@
 from __future__ import annotations
 
 import html
+import datetime
+import re
 import sys
 from pathlib import Path
 
@@ -284,6 +286,13 @@ def _year(y: str) -> str:
     if "（" in y:
         d, dur = y.split("（", 1)
         return f'{esc(d.strip())}<small class="timeline-dur">{esc(dur.rstrip("）"))}</small>'
+    m = re.match(r"(\d{4})\.(\d{1,2}) – 現在$", y)
+    if m:
+        # 在籍中は「◯年目」を添える。ビルド時に計算し、表示時にも main.js が今日の日付で更新する
+        sy, sm = int(m[1]), int(m[2])
+        today = datetime.date.today()
+        nth = ((today.year - sy) * 12 + today.month - sm) // 12 + 1
+        return f'{esc(y)}<small class="timeline-dur" data-since="{sy}-{sm}">{nth}年目</small>'
     return esc(y)
 
 
