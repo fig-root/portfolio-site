@@ -100,7 +100,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .intro-name {
   font-family: var(--font-en); font-weight: 500;
   font-size: clamp(2.75rem, 6.2vw, 5.5rem);
-  line-height: 0.95; letter-spacing: -0.03em;
+  line-height: 0.95; letter-spacing: 0.01em;
   margin-left: -0.04em;
 }
 
@@ -110,7 +110,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 }
 .intro-lead { font-size: 1.0625rem; font-weight: 700; letter-spacing: 0.14em; }
 .intro-lead span { display: block; margin-top: 4px; font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.08em; color: var(--sub); }
-.intro-text { max-width: 36em; }
+.intro-text { max-width: 44em; }
+/* PCだけで入れる改行（スマホでは幅いっぱいに組む） */
+@media (max-width: 720px) { .br-pc { display: none; } }
 .intro-text p:first-child { font-size: var(--fs-lead); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 1.2em; }
 .intro-text p + p { margin-top: 1em; }
 .intro-text p:not(:first-child) { color: var(--sub); }
@@ -466,6 +468,8 @@ main p, main li, main dd, main td, main figcaption {
 }
 /* 箇条書きの中の見出しには両端揃えを引き継がない（文節で折った短い見出しが間延びしないように） */
 main li h3, main li h4, main li .card-title { text-align: left; text-align-last: auto; }
+/* トップのキャッチコピーは見出しなので両端揃えにしない */
+main .intro-text p:first-child { text-align: left; text-align-last: auto; }
 /* 本文は最終行が1〜2文字だけにならないように整える（PCのみ。スマホでは行が短く切れて右側が大きく空くため、幅いっぱいに組む） */
 @media (min-width: 721px) {
   p, li, dd { text-wrap: pretty; }
