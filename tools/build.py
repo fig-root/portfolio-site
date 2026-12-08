@@ -47,12 +47,20 @@ def _kind(ch: str) -> str:
 
 
 _PARTICLES = set("はがをにでともへや")
+# 意味のまとまりとして途中で改行しない言い回し
+_KEEP_TOGETHER = ("誰が見ても", "誰が使っても", "誰が担当しても")
 
 
 def jpb(text: str) -> str:
     """本文用。見出しと同じ区切りに加えて、名詞のすぐ後の助詞（「数を」「入口が」など）の後ろでも区切れるようにする。
     「大変でした」「できる」のように助詞ではない「で」「と」は区切らない。"""
     out, prev, chars = [], None, list(text)
+    keep = set()
+    for w in _KEEP_TOGETHER:
+        j = text.find(w)
+        while j >= 0:
+            keep.update(range(j + 1, j + len(w)))
+            j = text.find(w, j + 1)
     for i, ch in enumerate(chars):
         k = _kind(ch)
         brk = prev and k != prev and prev not in ("open", "space") and k not in ("close", "space") \
@@ -70,10 +78,34 @@ def jpb(text: str) -> str:
             brk = True
         if not brk and text.startswith("こと", i) and i >= 1 and _kind(chars[i - 1]) == "hira":
             brk = True
+        # 「悩み|ありませんか」「親しみ|やすく」のように、漢字＋送りがなの後ろに長いひらがなが続くときはそこで区切る
+        if not brk and k == "hira" and i >= 2 and chars[i - 1] in "いりきしちみめえけせれ" \
+                and _kind(chars[i - 2]) == "kanji" and ch not in "まただてでなすにのはをがともへやみさくけ":
+            run = 0
+            while i + run < len(chars) and _kind(chars[i + run]) == "hira":
+                run += 1
+            if run >= 3:
+                brk = True
+        # 「ご相談」「お悩み」は接頭の「ご」「お」の前で区切り、後ろでは区切らない
+        if k == "kanji" and i >= 1 and chars[i - 1] in "ごお":
+            brk = False
+        if ch in "ごお" and i + 1 < len(chars) and _kind(chars[i + 1]) == "kanji" and prev == "hira":
+            brk = True
+        # 「問い合わせ」「寄り添う」のように、漢字の間に送りがな1文字が挟まる語は区切らない
+        if brk and k == "kanji" and i >= 2 and chars[i - 1] in "いりきしちみめえけせれ" \
+                and _kind(chars[i - 2]) == "kanji":
+            brk = False
+        # 「更新ミス」「広告バナー」のような漢字＋カタカナの語は区切らない
+        if brk and prev == "kanji" and k == "kata":
+            brk = False
         # 「AI査定」「PDF変換」のような英字＋漢字・カタカナの語は途中で区切らない
         if brk and prev == "latin" and k in ("kanji", "kata") and chars[i - 1].isascii() and chars[i - 1].isalpha():
-            brk = False
-        if brk:
+            j = i - 1
+            while j > 0 and _kind(chars[j - 1]) == "latin":
+                j -= 1
+            # 「UI/UX|デザイン」のようにスラッシュを含む英字のまとまりの後ろは区切ってよい
+            brk = "/" in text[j:i]
+        if brk and i not in keep:
             out.append("<wbr>")
         out.append(html.escape(ch, quote=True))
         prev = k
@@ -286,21 +318,27 @@ def _year(y: str) -> str:
     if "（" in y:
         d, dur = y.split("（", 1)
         return f'{esc(d.strip())}<small class="timeline-dur">{esc(dur.rstrip("）"))}</small>'
-    m = re.match(r"(\d{4})\.(\d{1,2}) – 現在$", y)
-    if m:
-        # 在籍中は「◯年目」を添える。ビルド時に計算し、表示時にも main.js が今日の日付で更新する
-        sy, sm = int(m[1]), int(m[2])
-        today = datetime.date.today()
-        nth = ((today.year - sy) * 12 + today.month - sm) // 12 + 1
-        return f'{esc(y)}<small class="timeline-dur" data-since="{sy}-{sm}">{nth}年目</small>'
     return esc(y)
+
+
+def _nth_year() -> str:
+    """在籍中の会社（「2024.6 – 現在」）の「◯年目」。Now の横に添える。
+    ビルド時に計算し、表示時にも main.js が今日の日付で更新する。"""
+    for y, _, _ in ABOUT["career"]:
+        m = re.match(r"(\d{4})\.(\d{1,2}) – 現在$", y)
+        if m:
+            sy, sm = int(m[1]), int(m[2])
+            today = datetime.date.today()
+            nth = ((today.year - sy) * 12 + today.month - sm) // 12 + 1
+            return f'<small class="timeline-dur" data-since="{sy}-{sm}">{nth}年目</small>'
+    return ""
 
 
 def build_about() -> str:
     base = ""
     chips = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
-    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{_year(y)}</span><h3>{esc(org)}</h3><p>{jpb(t)}</p></li>' for y, org, t in ABOUT["career"])
-    career += '<li class="timeline-item timeline-item--now"><span class="timeline-year">Now</span><h3>デザイナー／ディレクター</h3><p>不動産の現場を知る立場から、Webとグラフィックの両方を担当</p></li>'
+    career = "".join(f'<li class="timeline-item"><span class="timeline-year">{_year(y)}</span><h3>{jp(org)}</h3><p>{jpb(t)}</p></li>' for y, org, t in ABOUT["career"])
+    career += f'<li class="timeline-item timeline-item--now"><span class="timeline-year">Now{_nth_year()}</span><h3>デザイナー／ディレクター</h3><p>{jpb("不動産の現場を知る立場から、Webとグラフィックの両方を担当")}</p></li>'
     principles = "".join(
         f'<li><figure class="principle-art">{img_tag(f"about/principle{i}", "", base)}</figure><h3>{jp(h)}</h3><p>{jpb(t)}</p><p class="principle-example"><span>実例</span>{jpb(ex)}</p></li>'
         for i, (h, t, ex) in enumerate(ABOUT["principles"], 1))

@@ -456,16 +456,14 @@ h1, h2, h3, .block-title, .card-title, .intro-text p:first-child {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-/* 本文も文節の切れ目で折り返す。HTML側で文節の切れ目に <wbr> を入れてあり、段落の幅はそのまま使う（balance はかけない） */
+/* 本文も文節の切れ目で折り返す。HTML側で文節の切れ目に <wbr> を入れてあり、どのブラウザでも同じ位置で折り返すよう auto-phrase は使わない。段落の幅はそのまま使う（balance はかけない） */
 main p, main li, main dd, main td, main figcaption {
   word-break: keep-all;
-  word-break: auto-phrase;
   overflow-wrap: anywhere;
 }
-/* スマホでは1行が短く、長い段落を文節で折ると右側が大きく空いて幅がそろわないため、長い段落だけは通常の折り返しに戻す */
-@media (max-width: 720px) {
-  main .block > p, main .about-intro p { word-break: normal; }
-}
+/* 長い段落は文節で折ると右側がでこぼこになりブロックの形が崩れるため、通常の折り返し＋両端揃えで四角く組む（最終行は左揃え）。
+   文節での改行は、見出し・箇条書き・表・キャプションなど短い文に使う */
+main .block > p, main .about-intro p { word-break: normal; text-align: justify; text-align-last: left; }
 /* 本文は最終行が1〜2文字だけにならないように整える（PCのみ。スマホでは行が短く切れて右側が大きく空くため、幅いっぱいに組む） */
 @media (min-width: 721px) {
   p, li, dd { text-wrap: pretty; }
