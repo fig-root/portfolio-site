@@ -202,6 +202,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .form-status.is-error { color: #b4483a; }
 .form-status.is-ok { color: var(--accent); font-weight: 700; }
 .contact-alt { margin-top: 32px; font-size: var(--fs-small); color: var(--sub); }
+/* メールアドレスは途中で折れないため、両端揃えにすると前の行の文字間が大きく開く。左揃えにする */
+main .contact-alt { text-align: left; }
+.nw { white-space: nowrap; }
 .contact-alt a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--line); }
 
 /* ---------- Sub pages ---------- */

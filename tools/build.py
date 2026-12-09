@@ -124,7 +124,8 @@ def jp(text: str) -> str:
             out.append("<wbr>")
         out.append(html.escape(ch, quote=True))
         prev = k
-    return "".join(out)
+    # 「（営業用）」のような短いかっこ書きは、かっこの途中で改行しないようひとかたまりにする
+    return re.sub(r"（([^（）]{1,12})）", lambda m: '<span class="nw">（' + m[1].replace("<wbr>", "") + "）</span>", "".join(out))
 
 
 def image(name: str, crop: float | None = None) -> tuple[str, int, int]:
