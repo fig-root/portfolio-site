@@ -219,7 +219,7 @@ def page(title: str, body: str, base: str, current: str, description: str = "", 
 </main>
 <footer class="site-footer">
   <p>&copy; {SITE['year']} {SITE['name_en']}</p>
-  <a href="#main">ページの先頭へ</a>
+  <p class="footer-links"><a href="/privacy/">プライバシーポリシー</a><a href="#main">ページの先頭へ</a></p>
 </footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body>
@@ -510,7 +510,52 @@ def build_404() -> str:
     return html
 
 
+def build_privacy() -> str:
+    # 本文はリポジトリ直下の privacy.md で管理し、見出し・段落・箇条書き・区切り線だけをHTMLにする
+    base = "../"
+    title, intro, sections, cur, foot, items = "", [], [], None, [], []
+
+    def flush_list() -> None:
+        if items:
+            (cur[1] if cur else intro).append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>")
+            items.clear()
+
+    after_rule = False
+    for line in (ROOT / "privacy.md").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            items.append(line[2:])
+            continue
+        flush_list()
+        if not line:
+            continue
+        if line.startswith("# "):
+            title = line[2:]
+        elif line.startswith("## "):
+            cur = (line[3:], [])
+            sections.append(cur)
+        elif line == "---":
+            after_rule = True
+        elif after_rule:
+            foot.append(f"<p>{esc(line)}</p>")
+        else:
+            (cur[1] if cur else intro).append(f"<p>{jpb(line)}</p>")
+    flush_list()
+    blocks = "".join(f'<section class="block"><h2 class="block-title">{esc(h)}</h2>{"".join(ps)}</section>' for h, ps in sections)
+    body = f"""<article class="privacy">
+  <header class="privacy-head">
+    <h1 class="page-title">{esc(title)}</h1>
+    {"".join(intro)}
+  </header>
+  {blocks}
+  <footer class="privacy-foot">{"".join(foot)}</footer>
+</article>"""
+    return page(title, body, base, "", "お問い合わせフォームで受け取る個人情報と、アクセス解析の取り扱いについて。")
+
+
 def main() -> None:
+    (ROOT / "privacy").mkdir(exist_ok=True)
+    (ROOT / "privacy" / "index.html").write_text(build_privacy(), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
     (ROOT / "index.html").write_text(build_index(), encoding="utf-8")
     (ROOT / "about.html").write_text(build_about(), encoding="utf-8")
@@ -523,7 +568,7 @@ def main() -> None:
     for f in OUT.rglob("*.webp"):
         if str(f.relative_to(OUT)) not in used:
             f.unlink()
-    print(f"built {2 + len(WORKS)} pages, {len(_dims)} images")
+    print(f"built {3 + len(WORKS)} pages, {len(_dims)} images")
 
 
 if __name__ == "__main__":

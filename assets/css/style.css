@@ -573,3 +573,17 @@ main .intro-text p:first-child { text-align: left; text-align-last: auto; }
 
 /* 代表のチラシの下に続く小さなグリッド */
 .grid + .grid--other { margin-top: 40px; }
+
+/* ---------- Footer links / Privacy ---------- */
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-family: var(--font-ja); white-space: nowrap; }
+.privacy-head { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gutter); padding: clamp(56px, 9vw, 120px) 0 48px; }
+.privacy-head .page-title { grid-column: 1 / -1; margin-bottom: 24px; }
+.privacy-head > p { grid-column: 2; max-width: 48em; }
+.privacy .block ul { padding-left: 1.4em; list-style: disc; }
+.privacy-foot { padding: 32px 0 96px; border-top: 1px solid var(--line); color: var(--sub); font-size: var(--fs-small); }
+@media (max-width: 720px) {
+  .privacy-head { grid-template-columns: 1fr; }
+  .privacy-head > p { grid-column: 1; }
+  .site-footer:has(.footer-links) { flex-wrap: wrap; gap: 12px 24px; }
+}

@@ -4,4 +4,4 @@
 set -e
 rm -rf dist
 mkdir dist
-cp -r index.html about.html 404.html robots.txt _redirects works assets dist/
+cp -r index.html about.html 404.html robots.txt _redirects works privacy assets dist/
